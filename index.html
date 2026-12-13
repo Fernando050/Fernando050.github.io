@@ -319,7 +319,7 @@
               id="btn-music-next"
               type="button"
               aria-label="Morceau suivant"
-              title="Passer à l'autre morceau"
+              title="Relancer depuis le début"
               class="min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/40 bg-champagne/10 text-champagne hover:bg-champagne/25 transition cursor-pointer"
             >
               ⏭
@@ -701,34 +701,19 @@
 
   <script>
     // =====================================================================
-    // 1. LECTEUR MUSICAL CONTINU ("Earned It" & "Slow Low — Jason Derulo")
+    // 1. LECTEUR MUSICAL CONTINU ("earned-it.mp3" en boucle)
     // =====================================================================
-    // Tu peux placer des fichiers MP3 locaux dans le même dossier et renseigner
-    // audioUrl (ex. "earned-it.mp3" et "slow-low.mp3"). Lorsque audioUrl est vide,
-    // le moteur Web Audio API joue une mélodie douce et chaleureuse en continu.
     const MUSIC_TRACKS = [
       {
         title: "Earned It",
-        artist: "Ambiance Douce",
-        audioUrl: "",
+        artist: "Earned It",
+        audioUrl: "earned-it.mp3",
         tempoMs: 560,
         notes: [
           293.66, 349.23, 440.00, 523.25, 440.00, 349.23,
           233.08, 293.66, 349.23, 440.00, 349.23, 293.66,
           196.00, 246.94, 293.66, 392.00, 293.66, 246.94,
           220.00, 277.18, 329.63, 440.00, 329.63, 277.18
-        ]
-      },
-      {
-        title: "Slow Low — Jason Derulo",
-        artist: "Jason Derulo • Ambiance Douce",
-        audioUrl: "",
-        tempoMs: 510,
-        notes: [
-          261.63, 311.13, 392.00, 466.16, 392.00, 311.13,
-          207.65, 261.63, 311.13, 392.00, 311.13, 261.63,
-          174.61, 207.65, 261.63, 349.23, 261.63, 207.65,
-          196.00, 246.94, 293.66, 392.00, 293.66, 246.94
         ]
       }
     ];
@@ -822,7 +807,6 @@
         noteCursor++;
       }, track.tempoMs);
 
-      // Alterner automatiquement entre "Earned It" et "Slow Low — Jason Derulo"
       trackRotateTimeoutId = setTimeout(() => {
         if (musicActive) {
           trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
@@ -842,6 +826,7 @@
           htmlAudio = new Audio();
         }
         htmlAudio.src = track.audioUrl;
+        htmlAudio.loop = true;
         htmlAudio.onended = () => {
           trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
           beginContinuousMusic();
@@ -866,6 +851,9 @@
 
     function cycleMusicTrack() {
       trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
+      if (htmlAudio) {
+        htmlAudio.currentTime = 0;
+      }
       beginContinuousMusic();
     }
 
@@ -879,7 +867,7 @@
       }
 
       const resumeOnInteraction = () => {
-        if (!musicActive || (audioCtx && audioCtx.state === 'suspended')) {
+        if (!musicActive || (htmlAudio && htmlAudio.paused) || (audioCtx && audioCtx.state === 'suspended')) {
           beginContinuousMusic();
         }
         document.removeEventListener('pointerdown', resumeOnInteraction);
@@ -1791,4 +1779,4 @@
     initAutoplayHandler();
   </script>
 </body>
-              </html>
+</html>
