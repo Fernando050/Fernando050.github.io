@@ -289,7 +289,7 @@
   <!-- Conteneur Principal Responsive -->
   <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-3xl mx-auto px-4 py-4 sm:px-6 sm:py-7">
 
-    <!-- EN-TÊTE : Progression (1/4 à 4/4), Lecteur Musical Continu & Recommencer -->
+    <!-- EN-TÊTE : Progression (1/4 à 4/4) & Recommencer -->
     <header class="w-full mb-5">
       <div id="header-shell" class="rounded-3xl p-3.5 sm:p-4 backdrop-blur-md bg-white/10 border border-champagne/35 shadow-lg transition-colors duration-500">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-champagne/25">
@@ -303,28 +303,8 @@
             </span>
           </div>
 
-          <!-- Barre de contrôle musical discret & bouton Recommencer -->
+          <!-- Bouton Recommencer -->
           <div class="flex items-center gap-1.5 sm:gap-2">
-            <button
-              id="btn-music-toggle"
-              type="button"
-              aria-pressed="false"
-              class="min-h-[44px] px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-champagne/45 bg-champagne/15 text-champagne hover:bg-champagne/25 transition cursor-pointer"
-            >
-              <span id="music-icon">🎵</span>
-              <span id="music-label" class="max-w-[135px] sm:max-w-[190px] truncate">Earned It</span>
-            </button>
-
-            <button
-              id="btn-music-next"
-              type="button"
-              aria-label="Morceau suivant"
-              title="Relancer depuis le début"
-              class="min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/40 bg-champagne/10 text-champagne hover:bg-champagne/25 transition cursor-pointer"
-            >
-              ⏭
-            </button>
-
             <button
               id="btn-open-reset"
               type="button"
@@ -701,7 +681,7 @@
 
   <script>
     // =====================================================================
-    // 1. LECTEUR MUSICAL CONTINU ("earned-it.mp3" en boucle)
+    // 1. LECTEUR MUSICAL AUTOMATIQUE EN BOUCLE ("earned-it.mp3" & "je-t'aime.mp3")
     // =====================================================================
     const MUSIC_TRACKS = [
       {
@@ -715,6 +695,18 @@
           196.00, 246.94, 293.66, 392.00, 293.66, 246.94,
           220.00, 277.18, 329.63, 440.00, 329.63, 277.18
         ]
+      },
+      {
+        title: "Je T'Aime",
+        artist: "Je T'Aime",
+        audioUrl: "je-t'aime.mp3",
+        tempoMs: 510,
+        notes: [
+          261.63, 311.13, 392.00, 466.16, 392.00, 311.13,
+          207.65, 261.63, 311.13, 392.00, 311.13, 261.63,
+          174.61, 207.65, 261.63, 349.23, 261.63, 207.65,
+          196.00, 246.94, 293.66, 392.00, 293.66, 246.94
+        ]
       }
     ];
 
@@ -725,17 +717,6 @@
     let noteCursor = 0;
     let trackRotateTimeoutId = null;
     let htmlAudio = null;
-
-    function refreshMusicButton() {
-      const btn = document.getElementById('btn-music-toggle');
-      const icon = document.getElementById('music-icon');
-      const label = document.getElementById('music-label');
-      const current = MUSIC_TRACKS[trackIndex];
-
-      btn.setAttribute('aria-pressed', musicActive ? 'true' : 'false');
-      icon.textContent = musicActive ? '🎶' : '🎵';
-      label.textContent = musicActive ? current.title : `${current.title} (Lecture)`;
-    }
 
     function playGentleTone(freq) {
       if (!audioCtx) return;
@@ -819,14 +800,14 @@
       clearMusicTimers();
       const track = MUSIC_TRACKS[trackIndex];
       musicActive = true;
-      refreshMusicButton();
 
       if (track.audioUrl && track.audioUrl.trim() !== '') {
         if (!htmlAudio) {
           htmlAudio = new Audio();
         }
         htmlAudio.src = track.audioUrl;
-        htmlAudio.loop = true;
+        htmlAudio.autoplay = true;
+        htmlAudio.loop = false;
         htmlAudio.onended = () => {
           trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
           beginContinuousMusic();
@@ -839,31 +820,11 @@
       }
     }
 
-    function toggleMusic() {
-      if (musicActive) {
-        musicActive = false;
-        clearMusicTimers();
-        refreshMusicButton();
-      } else {
-        beginContinuousMusic();
-      }
-    }
-
-    function cycleMusicTrack() {
-      trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
-      if (htmlAudio) {
-        htmlAudio.currentTime = 0;
-      }
-      beginContinuousMusic();
-    }
-
     function initAutoplayHandler() {
-      refreshMusicButton();
       try {
         beginContinuousMusic();
       } catch (err) {
         musicActive = false;
-        refreshMusicButton();
       }
 
       const resumeOnInteraction = () => {
@@ -1140,8 +1101,6 @@
       const shell = document.getElementById('header-shell');
       const brand = document.getElementById('brand-title');
       const badge = document.getElementById('stage-badge');
-      const musicBtn = document.getElementById('btn-music-toggle');
-      const nextBtn = document.getElementById('btn-music-next');
       const resetBtn = document.getElementById('btn-open-reset');
       const footer = document.getElementById('footer-text');
       const bar = document.getElementById('global-progress-bar');
@@ -1152,8 +1111,6 @@
         shell.className = 'rounded-3xl p-3.5 sm:p-4 backdrop-blur-md bg-white/10 border border-champagne/35 shadow-lg transition-colors duration-500';
         brand.className = 'font-serif font-bold text-base sm:text-lg tracking-wide text-parchment';
         badge.className = 'text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/35';
-        musicBtn.className = 'min-h-[44px] px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-champagne/45 bg-champagne/15 text-champagne hover:bg-champagne/25 transition cursor-pointer';
-        nextBtn.className = 'min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/40 bg-champagne/10 text-champagne hover:bg-champagne/25 transition cursor-pointer';
         resetBtn.className = 'min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border border-champagne/35 bg-white/5 text-parchment/85 hover:bg-white/15 transition cursor-pointer';
         footer.className = 'text-xs font-serif italic text-parchment/65 transition-colors duration-500';
       } else {
@@ -1162,8 +1119,6 @@
         shell.className = 'rounded-3xl p-3.5 sm:p-4 backdrop-blur-md bg-white/90 border border-champagne/50 shadow-paperCard transition-colors duration-500';
         brand.className = 'font-serif font-bold text-base sm:text-lg tracking-wide text-inkCharcoal';
         badge.className = 'text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigoDeep text-champagne border border-champagne/40';
-        musicBtn.className = 'min-h-[44px] px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-champagne/60 bg-ivoryCream text-indigoDeep hover:bg-roseBlush transition cursor-pointer';
-        nextBtn.className = 'min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/60 bg-ivoryCream text-indigoDeep hover:bg-roseBlush transition cursor-pointer';
         resetBtn.className = 'min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border border-champagne/55 bg-parchment text-inkMuted hover:bg-ivoryCream transition cursor-pointer';
         footer.className = 'text-xs font-serif italic text-inkMuted transition-colors duration-500';
       }
@@ -1706,9 +1661,6 @@
     // =====================================================================
     // 10. ÉCOUTEURS D'ÉVÉNEMENTS & DÉMARRAGE
     // =====================================================================
-    document.getElementById('btn-music-toggle').addEventListener('click', toggleMusic);
-    document.getElementById('btn-music-next').addEventListener('click', cycleMusicTrack);
-
     document.querySelectorAll('.stage-nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const s = Number(btn.getAttribute('data-stage'));
