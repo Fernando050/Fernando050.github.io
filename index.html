@@ -1,943 +1,1794 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L’Univers de Neiss ✨</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts : Cormorant Garamond & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /> 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L’Univers de Neiss ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts : Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            midnight: '#091024',
-            midnightCard: '#121D3D',
-            indigoDeep: '#1E2F5C',
-            champagne: '#E5C17B',
-            goldRich: '#C49343',
-            parchment: '#FBF7F0',
-            ivoryCream: '#F4ECE0',
-            roseBlush: '#ECE0D4',
-            inkCharcoal: '#1D2133',
-            inkMuted: '#5B6075',
-          },
-          boxShadow: {
-            nightGlow: '0 22px 55px -12px rgba(5, 9, 24, 0.65)',
-            goldSoft: '0 0 26px rgba(229, 193, 123, 0.42)',
-            paperCard: '0 18px 42px -14px rgba(30, 47, 92, 0.14)',
-          }
-        }
-      }
-    };
-  </script> 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#091024',
+            midnightCard: '#121D3D',
+            indigoDeep: '#1E2F5C',
+            champagne: '#E5C17B',
+            goldRich: '#C49343',
+            parchment: '#FBF7F0',
+            ivoryCream: '#F4ECE0',
+            roseBlush: '#ECE0D4',
+            inkCharcoal: '#1D2133',
+            inkMuted: '#5B6075',
+          },
+          boxShadow: {
+            nightGlow: '0 22px 55px -12px rgba(5, 9, 24, 0.65)',
+            goldSoft: '0 0 26px rgba(229, 193, 123, 0.42)',
+            paperCard: '0 18px 42px -14px rgba(30, 47, 92, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
 
-  <style>
-    /* Transitions fluides entre les ambiances nocturne et papier crème */
-    body {
-      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease;
-      min-height: 100vh;
-      overflow-x: hidden;
-    } 
+  <style>
+    /* Transitions fluides entre les ambiances nocturne et papier crème */
+    body {
+      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-    body.theme-night {
-      background: radial-gradient(circle at 22% 14%, #18264C 0%, #0C1530 55%, #060B1A 100%);
-      color: #FBF7F0;
-    } 
+    body.theme-night {
+      background: radial-gradient(circle at 22% 14%, #18264C 0%, #0C1530 55%, #060B1A 100%);
+      color: #FBF7F0;
+    }
 
-    body.theme-parchment {
-      background: radial-gradient(circle at 18% 10%, #FDFBF7 0%, #F5EDE1 55%, #EAE0D1 100%);
-      color: #1D2133;
-    } 
+    body.theme-parchment {
+      background: radial-gradient(circle at 18% 10%, #FDFBF7 0%, #F5EDE1 55%, #EAE0D1 100%);
+      color: #1D2133;
+    }
 
-    /* Étoiles d'ambiance en arrière-plan */
-    .ambient-star {
-      position: fixed;
-      border-radius: 9999px;
-      background: #FBF7F0;
-      pointer-events: none;
-      animation: starTwinkle ease-in-out infinite;
-    } 
+    /* Étoiles d'ambiance en arrière-plan */
+    .ambient-star {
+      position: fixed;
+      border-radius: 9999px;
+      background: #FBF7F0;
+      pointer-events: none;
+      animation: starTwinkle ease-in-out infinite;
+    }
 
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.15; transform: scale(0.8); }
-      50% { opacity: 0.85; transform: scale(1.25); }
-    } 
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 0.85; transform: scale(1.25); }
+    }
 
-    /* Pétales dorés et roses flottants */
-    .floating-petal {
-      position: fixed;
-      top: -36px;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0;
-      animation: petalDrift linear infinite;
-    } 
+    /* Pétales dorés et roses flottants */
+    .floating-petal {
+      position: fixed;
+      top: -36px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: petalDrift linear infinite;
+    }
 
-    @keyframes petalDrift {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.55;
-      }
-      85% {
-        opacity: 0.45;
-      }
-      100% {
-        transform: translateY(108vh) translateX(42px) rotate(320deg);
-        opacity: 0;
-      }
-    } 
+    @keyframes petalDrift {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(108vh) translateX(42px) rotate(320deg);
+        opacity: 0;
+      }
+    }
 
-    /* Apparition douce des sections et cartes */
-    .reveal-up {
-      animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    } 
+    /* Apparition douce des sections et cartes */
+    .reveal-up {
+      animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-    @keyframes revealUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    } 
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* Étoiles interactives de la constellation "N" */
-    .constellation-node {
-      cursor: pointer;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .constellation-node:hover {
-      transform: scale(1.16);
-    } 
+    /* Étoiles interactives de la constellation "N" */
+    .constellation-node {
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .constellation-node:hover {
+      transform: scale(1.16);
+    }
 
-    .pulse-halo {
-      animation: pulseHalo 2.2s ease-out infinite;
-      transform-origin: center;
-      transform-box: fill-box;
-    } 
+    .pulse-halo {
+      animation: pulseHalo 2.2s ease-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
 
-    @keyframes pulseHalo {
-      0% { transform: scale(0.85); opacity: 0.85; }
-      100% { transform: scale(1.95); opacity: 0; }
-    } 
+    @keyframes pulseHalo {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
 
-    /* Cartes du Musée de Toi : hauteur adaptable sans troncature ni débordement */
-    .museum-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-    .museum-card:hover {
-      transform: translateY(-3px);
-    } 
+    /* Cartes du Musée de Toi : hauteur adaptable sans troncature ni débordement */
+    .museum-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .museum-card:hover {
+      transform: translateY(-3px);
+    }
 
-    /* Enveloppes des 7 Capsules avec ouverture réaliste du rabat */
-    .envelope-shell {
-      position: relative;
-      perspective: 900px;
-      transition: transform 0.3s ease;
-    }
-    .envelope-shell:hover {
-      transform: translateY(-2px);
-    }
-    .envelope-flap {
-      transform-origin: top center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      backface-visibility: hidden;
-    }
-    .envelope-shell.is-open .envelope-flap {
-      transform: rotateX(180deg);
-    } 
+    /* Enveloppes des 7 Capsules avec ouverture réaliste du rabat */
+    .envelope-shell {
+      position: relative;
+      perspective: 900px;
+      transition: transform 0.3s ease;
+    }
+    .envelope-shell:hover {
+      transform: translateY(-2px);
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+    .envelope-shell.is-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
 
-    .wax-seal {
-      background: radial-gradient(circle at 30% 30%, #F3D79B 0%, #C49343 65%, #966B27 100%);
-      box-shadow: 0 4px 12px rgba(150, 107, 39, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.65);
-    } 
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #F3D79B 0%, #C49343 65%, #966B27 100%);
+      box-shadow: 0 4px 12px rgba(150, 107, 39, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
 
-    /* Roue des petites attentions */
-    #wheel-rotor {
-      transition: transform 4.6s cubic-bezier(0.14, 0.85, 0.22, 1);
-      transform-origin: 200px 200px;
-    } 
+    /* Roue des petites attentions */
+    #wheel-rotor {
+      transition: transform 4.6s cubic-bezier(0.14, 0.85, 0.22, 1);
+      transform-origin: 200px 200px;
+    }
 
-    /* Étincelles de célébration */
-    .sparkle-drop {
-      position: fixed;
-      top: -28px;
-      pointer-events: none;
-      z-index: 50;
-      animation: sparkleFall linear forwards;
-    }
-    @keyframes sparkleFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-      100% { transform: translateY(108vh) rotate(320deg); opacity: 0; }
-    } 
+    /* Étincelles de célébration */
+    .sparkle-drop {
+      position: fixed;
+      top: -28px;
+      pointer-events: none;
+      z-index: 50;
+      animation: sparkleFall linear forwards;
+    }
+    @keyframes sparkleFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(108vh) rotate(320deg); opacity: 0; }
+    }
 
-    /* Étoile cachée (Easter Egg) dans le coin inférieur */
-    #hidden-easter-star {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      z-index: 40;
-      min-width: 44px;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 9999px;
-      opacity: 0.58;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    #hidden-easter-star:hover,
-    #hidden-easter-star:focus {
-      opacity: 1;
-      transform: scale(1.18);
-    }
-  </style>
+    /* Étoile cachée (Easter Egg) dans le coin inférieur */
+    #hidden-easter-star {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 40;
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      opacity: 0.58;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #hidden-easter-star:hover,
+    #hidden-easter-star:focus {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+  </style>
 </head>
-<body class="theme-night font-sans antialiased selection:bg-champagne selection:text-midnight"> 
-
-  <!-- Couches visuelles d'ambiance -->
-  <div id="starfield-layer" aria-hidden="true"></div>
-  <div id="petal-layer" aria-hidden="true"></div> 
-
-  <!-- Étoile cachée (Easter Egg) en bas à gauche -->
-  <button
-    id="hidden-easter-star"
-    type="button"
-    aria-label="Petite étoile cachée"
-    title="Une petite étoile discrète..."
-    class="cursor-pointer focus:outline-none"
-  >
-    <span class="text-base sm:text-lg text-champagne drop-shadow-[0_0_8px_rgba(229,193,123,0.95)] animate-pulse">✦</span>
-  </button> 
-
-  <!-- Modale de l'Étoile Cachée -->
-  <div
-    id="easter-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="easter-modal-title"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-midnight/75 backdrop-blur-sm"
-  >
-    <div class="w-full max-w-md rounded-[2rem] p-7 sm:p-8 bg-gradient-to-b from-midnightCard to-midnight border-2 border-champagne/60 text-parchment text-center shadow-nightGlow reveal-up">
-      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-champagne/15 border border-champagne/50 flex items-center justify-center text-2xl text-champagne shadow-goldSoft">
-        ✦
-      </div>
-      <p class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold mb-1.5">
-        Secret Découvert
-      </p>
-      <h3 id="easter-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-parchment mb-3">
-        La Petite Étoile Cachée
-      </h3>
-      <p class="font-serif italic text-lg sm:text-xl text-parchment/90 leading-relaxed mb-6">
-        « Tu as trouvé la petite étoile cachée… Celle qui brille rien que pour toi, même quand personne ne regarde. »
-      </p>
-      <button
-        id="btn-close-easter"
-        type="button"
-        class="min-h-[44px] px-7 py-2.5 rounded-full bg-gradient-to-r from-champagne to-goldRich text-midnight font-bold text-sm shadow-goldSoft hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
-      >
-        Garder ce secret ✨
-      </button>
-    </div>
-  </div> 
-
-  <!-- Modale de confirmation pour Recommencer -->
-  <div
-    id="reset-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="reset-modal-title"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-midnight/75 backdrop-blur-sm"
-  >
-    <div class="w-full max-w-sm rounded-[2rem] p-6 sm:p-7 bg-parchment border-2 border-champagne/60 text-inkCharcoal text-center shadow-2xl reveal-up">
-      <h3 id="reset-modal-title" class="font-serif text-2xl font-bold text-indigoDeep mb-2">
-        Recommencer le voyage ?
-      </h3>
-      <p class="text-sm text-inkMuted leading-relaxed mb-6">
-        Ta progression et les étapes débloquées seront réinitialisées pour revivre chaque chapitre depuis le début.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
-        <button
-          id="btn-cancel-reset"
-          type="button"
-          class="min-h-[44px] px-5 py-2.5 rounded-full bg-ivoryCream border border-champagne/60 text-inkCharcoal font-semibold text-sm hover:bg-roseBlush transition cursor-pointer"
-        >
-          Continuer ici
-        </button>
-        <button
-          id="btn-confirm-reset"
-          type="button"
-          class="min-h-[44px] px-5 py-2.5 rounded-full bg-indigoDeep text-parchment font-semibold text-sm hover:bg-midnight transition cursor-pointer"
-        >
-          Recommencer ↺
-        </button>
-      </div>
-    </div>
-  </div> 
-
-  <!-- Conteneur Principal Responsive -->
-  <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-3xl mx-auto px-4 py-4 sm:px-6 sm:py-7"> 
-
-    <!-- EN-TÊTE : Progression (1/4 à 4/4), Lecteur Musical Continu & Recommencer -->
-    <header class="w-full mb-5">
-      <div id="header-shell" class="rounded-3xl p-3.5 sm:p-4 backdrop-blur-md bg-white/10 border border-champagne/35 shadow-lg transition-colors duration-500">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-champagne/25">
-          <div class="flex items-center gap-2">
-            <span class="text-champagne text-base">✦</span>
-            <span id="brand-title" class="font-serif font-bold text-base sm:text-lg tracking-wide text-parchment">
-              L’Univers de Neiss
-            </span>
-            <span id="stage-badge" class="text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/35">
-              Étape 1/4
-            </span>
-          </div> 
-
-          <!-- Barre de contrôle musical discret & bouton Recommencer -->
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <button
-              id="btn-music-toggle"
-              type="button"
-              aria-pressed="false"
-              class="min-h-[44px] px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-champagne/45 bg-champagne/15 text-champagne hover:bg-champagne/25 transition cursor-pointer"
-            >
-              <span id="music-icon">🎵</span>
-              <span id="music-label" class="max-w-[135px] sm:max-w-[190px] truncate">Earned It</span>
-            </button> 
-
-            <button
-              id="btn-music-next"
-              type="button"
-              aria-label="Morceau suivant"
-              title="Passer à l'autre morceau"
-              class="min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/40 bg-champagne/10 text-champagne hover:bg-champagne/25 transition cursor-pointer"
-            >
-              ⏭
-            </button> 
-
-            <button
-              id="btn-open-reset"
-              type="button"
-              class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border border-champagne/35 bg-white/5 text-parchment/85 hover:bg-white/15 transition cursor-pointer"
-            >
-              Recommencer ↺
-            </button>
-          </div>
-        </div> 
-
-        <!-- Barre de progression discrète -->
-        <div class="w-full h-1.5 bg-champagne/15 rounded-full overflow-hidden my-3">
-          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-champagne to-goldRich rounded-full transition-all duration-500" style="width: 25%;"></div>
-        </div> 
-
-        <!-- Navigation entre les étapes débloquées -->
-        <nav aria-label="Étapes du voyage" class="grid grid-cols-4 gap-1.5 sm:gap-2">
-          <button type="button" data-stage="1" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition cursor-pointer">
-            <span id="key-icon-1">✨</span>
-            <span class="truncate max-w-full">1. Étoile N</span>
-          </button>
-          <button type="button" data-stage="2" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition opacity-45 cursor-not-allowed" disabled>
-            <span id="key-icon-2">🔒</span>
-            <span class="truncate max-w-full">2. Musée</span>
-          </button>
-          <button type="button" data-stage="3" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition opacity-45 cursor-not-allowed" disabled>
-            <span id="key-icon-3">🔒</span>
-            <span class="truncate max-w-full">3. Capsules</span>
-          </button>
-          <button type="button" data-stage="4" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition opacity-45 cursor-not-allowed" disabled>
-            <span id="key-icon-4">🔒</span>
-            <span class="truncate max-w-full">4. Final</span>
-          </button>
-        </nav>
-      </div>
-    </header> 
-
-    <!-- CONTENU PRINCIPAL DES 4 CHAPITRES -->
-    <main class="flex-1 flex items-center justify-center w-full my-auto"> 
-
-      <!-- ===============================================================
-           CHAPITRE 1 : UNE ÉTOILE À TON NOM (Ciel nocturne & Initiale "N")
-           =============================================================== -->
-      <section id="stage-1" class="w-full rounded-[2rem] p-5 sm:p-9 bg-midnightCard/80 backdrop-blur-xl border border-champagne/35 shadow-nightGlow reveal-up">
-        <div class="text-center max-w-xl mx-auto mb-4">
-          <p class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold mb-1.5">
-            Chapitre I • Ciel Étoilé
-          </p>
-          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-2">
-            Une Étoile à Ton Nom, <span class="italic text-champagne">Neiss</span>
-          </h1>
-          <p class="text-sm sm:text-base text-parchment/80 leading-relaxed">
-            Six étoiles scintillent plus fort dans la nuit. Touche chacune d’elles pour révéler une pensée douce à ton sujet et tracer ton initiale <strong class="text-champagne">« N »</strong>.
-          </p>
-        </div> 
-
-        <div class="flex justify-center mb-3.5">
-          <span id="stars-progress-pill" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-midnight/85 text-champagne border border-champagne/40">
-            0 / 6 étoiles illuminées
-          </span>
-        </div> 
-
-        <!-- SVG Interactif de la Constellation "N" -->
-        <div class="relative w-full max-w-md mx-auto rounded-3xl bg-gradient-to-b from-[#060B1A] to-[#0F1B3B] border border-champagne/35 p-3 sm:p-4 shadow-inner mb-4">
-          <svg id="constellation-svg" viewBox="0 0 360 270" class="w-full h-auto select-none" role="img" aria-label="Constellation formant la lettre N pour Neiss">
-            <defs>
-              <radialGradient id="goldStarHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFFDF7" stop-opacity="1" />
-                <stop offset="45%" stop-color="#E5C17B" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#E5C17B" stop-opacity="0" />
-              </radialGradient>
-              <filter id="starBlurGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.2" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs> 
-
-            <!-- Étoiles fixes d'arrière-plan -->
-            <g fill="#FBF7F0" opacity="0.35">
-              <circle cx="32" cy="34" r="1.2" />
-              <circle cx="324" cy="46" r="1.5" />
-              <circle cx="180" cy="26" r="1.1" />
-              <circle cx="46" cy="145" r="1.3" />
-              <circle cx="316" cy="172" r="1.2" />
-              <circle cx="178" cy="240" r="1.4" />
-              <circle cx="70" cy="244" r="1.1" />
-              <circle cx="294" cy="238" r="1.3" />
-            </g> 
-
-            <!-- Guide pointillé discret de la lettre "N" -->
-            <polyline
-              points="95,218 95,135 95,52 180,135 265,218 265,52"
-              fill="none"
-              stroke="#E5C17B"
-              stroke-opacity="0.16"
-              stroke-width="1.5"
-              stroke-dasharray="4 5"
-            /> 
-
-            <!-- Lignes dorées reliant les étoiles illuminées -->
-            <g id="constellation-lines" stroke="#E5C17B" stroke-width="2.6" stroke-linecap="round" filter="url(#starBlurGlow)"></g> 
-
-            <!-- Étoiles cliquables -->
-            <g id="constellation-stars"></g>
-          </svg>
-        </div> 
-
-        <!-- Pensée poétique révélée -->
-        <div id="star-thought-panel" class="min-h-[98px] rounded-2xl bg-midnight/90 border border-champagne/35 p-4 sm:p-5 text-center flex flex-col justify-center items-center mb-5">
-          <p id="star-thought-label" class="text-[11px] uppercase tracking-widest text-champagne/85 font-semibold mb-1">
-            Touche une étoile scintillante ✨
-          </p>
-          <p id="star-thought-text" class="font-serif italic text-parchment text-lg sm:text-xl leading-relaxed">
-            « Chaque étoile garde un éclat de ce que tu inspires autour de toi… »
-          </p>
-        </div> 
-
-        <!-- Bouton de déblocage du Chapitre 2 -->
-        <div id="stage1-complete-box" class="hidden text-center reveal-up">
-          <p class="text-xs sm:text-sm text-champagne font-medium mb-3">
-            ✨ Ton initiale « N » brille de mille feux !
-          </p>
-          <button
-            id="btn-go-stage-2"
-            type="button"
-            class="min-h-[48px] w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-champagne to-goldRich text-midnight font-bold text-sm sm:text-base shadow-goldSoft hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
-          >
-            Entrer dans ton musée privé 🏛️
-          </button>
-        </div>
-      </section> 
-
-      <!-- ===============================================================
-           CHAPITRE 2 : LE MUSÉE DE TOI (Cartes à hauteur souple)
-           =============================================================== -->
-      <section id="stage-2" class="hidden w-full rounded-[2rem] p-5 sm:p-9 bg-parchment/95 backdrop-blur-xl border border-champagne/55 shadow-paperCard">
-        <div class="text-center max-w-xl mx-auto mb-6">
-          <p class="text-xs uppercase tracking-[0.22em] text-goldRich font-bold mb-1.5">
-            Chapitre II • Galerie Intimiste
-          </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkCharcoal mb-2">
-            Le Musée de <span class="italic text-indigoDeep">Toi</span>
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-            Quatre salles dédiées à la femme que tu es. Touche chaque tableau pour révéler l’hommage qui s’y cache, sans jamais rien presser ni tronquer.
-          </p>
-          <div class="mt-3">
-            <span id="museum-progress-pill" class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full bg-ivoryCream text-indigoDeep border border-champagne/55">
-              0 / 4 salles explorées
-            </span>
-          </div>
-        </div> 
-
-        <!-- Grille des 4 Salles : hauteur naturelle qui s'adapte au texte -->
-        <div id="museum-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch mb-6">
-          <!-- Généré dynamiquement -->
-        </div> 
-
-        <!-- Bouton de déblocage du Chapitre 3 -->
-        <div id="stage2-complete-box" class="hidden text-center pt-2 reveal-up">
-          <p class="text-xs sm:text-sm text-indigoDeep font-semibold mb-3">
-            🏛️ Toutes les salles du musée ont été explorées !
-          </p>
-          <button
-            id="btn-go-stage-3"
-            type="button"
-            class="min-h-[48px] w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-indigoDeep to-midnight text-parchment font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer border border-champagne/45"
-          >
-            Tes 7 Capsules de Douceur ✉️
-          </button>
-        </div>
-      </section> 
-
-      <!-- ===============================================================
-           CHAPITRE 3 : 7 CAPSULES POUR ILLUMINER TA SEMAINE
-           =============================================================== -->
-      <section id="stage-3" class="hidden w-full rounded-[2rem] p-5 sm:p-9 bg-parchment/95 backdrop-blur-xl border border-champagne/55 shadow-paperCard">
-        <div class="text-center max-w-xl mx-auto mb-6">
-          <p class="text-xs uppercase tracking-[0.22em] text-goldRich font-bold mb-1.5">
-            Chapitre III • Courrier Scellé
-          </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkCharcoal mb-2">
-            7 Capsules Pour Illuminer Ta Semaine
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-            Sept enveloppes scellées à la cire dorée, du lundi au dimanche. Ouvre chaque rabat pour découvrir un compliment sincère ou un petit « Bon pour… ».
-          </p>
-          <div class="mt-3">
-            <span id="capsules-progress-pill" class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full bg-ivoryCream text-indigoDeep border border-champagne/55">
-              0 / 7 enveloppes ouvertes
-            </span>
-          </div>
-        </div> 
-
-        <!-- Grille des 7 Enveloppes -->
-        <div id="capsules-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-          <!-- Généré dynamiquement -->
-        </div> 
-
-        <!-- Bouton de déblocage du Chapitre 4 -->
-        <div id="stage3-complete-box" class="hidden text-center pt-2 reveal-up">
-          <p class="text-xs sm:text-sm text-indigoDeep font-semibold mb-3">
-            ✉️ Toutes tes capsules de la semaine sont ouvertes !
-          </p>
-          <button
-            id="btn-go-stage-4"
-            type="button"
-            class="min-h-[48px] w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-indigoDeep to-midnight text-parchment font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer border border-champagne/45"
-          >
-            La Roue des Petites Attentions 🎡
-          </button>
-        </div>
-      </section> 
-
-      <!-- ===============================================================
-           CHAPITRE 4 : ROUE + LETTRE FINALE + COFFRE + VŒU SECRET LOCAL
-           =============================================================== -->
-      <section id="stage-4" class="hidden w-full rounded-[2rem] p-5 sm:p-9 bg-parchment/95 backdrop-blur-xl border border-champagne/60 shadow-paperCard">
-        <div class="text-center max-w-xl mx-auto mb-5">
-          <p class="text-xs uppercase tracking-[0.22em] text-goldRich font-bold mb-1.5">
-            Chapitre IV • La Roue des Petites Attentions
-          </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkCharcoal mb-2">
-            Fais Tourner la Roue, <span class="italic text-indigoDeep">Neiss</span>
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-            Touche le centre de la roue pour révéler une petite attention gentleman qui t’est offerte, puis découvre la lettre, ton Coffre aux Souvenirs et ton Vœu Secret.
-          </p>
-        </div> 
-
-        <!-- Roue Interactive à 6 Segments -->
-        <div class="relative w-full max-w-[320px] sm:max-w-[360px] mx-auto my-4 flex items-center justify-center">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md" aria-hidden="true">
-            <svg width="34" height="38" viewBox="0 0 34 38">
-              <path d="M17 36L3 8C3 4.68629 5.68629 2 9 2H25C28.3137 2 31 4.68629 31 8L17 36Z" fill="#091024" stroke="#E5C17B" stroke-width="2.5"/>
-              <circle cx="17" cy="11" r="3.5" fill="#E5C17B"/>
-            </svg>
-          </div> 
-
-          <svg id="attention-wheel-svg" viewBox="0 0 400 400" class="w-full h-auto drop-shadow-xl select-none">
-            <circle cx="200" cy="200" r="194" fill="#091024" stroke="#E5C17B" stroke-width="5" />
-            <g id="wheel-rotor"></g>
-            <circle cx="200" cy="200" r="48" fill="#091024" stroke="#E5C17B" stroke-width="4" />
-          </svg> 
-
-          <button
-            id="btn-spin-wheel"
-            type="button"
-            class="absolute z-10 w-24 h-24 rounded-full bg-gradient-to-br from-champagne to-goldRich text-midnight font-bold text-xs sm:text-[13px] leading-tight px-2 text-center shadow-goldSoft hover:scale-105 active:scale-95 transition-transform cursor-pointer border-2 border-parchment"
-          >
-            Tourner la roue
-          </button>
-        </div> 
-
-        <p id="wheel-status-hint" class="text-center text-xs text-inkMuted italic mt-2 mb-6">
-          Touche le centre de la roue pour révéler ta petite attention ✨
-        </p> 
-
-        <!-- Bloc Final : Attention Gagnée + Lettre + Coffre aux Souvenirs + Mon Vœu Secret (100% local) -->
-        <div id="final-keepsake-panel" class="hidden space-y-6 pt-2 reveal-up">
-          <!-- Attention offerte -->
-          <div class="rounded-3xl bg-gradient-to-r from-midnight to-indigoDeep text-parchment p-5 sm:p-6 text-center border border-champagne/60 shadow-lg">
-            <p class="text-[11px] uppercase tracking-widest text-champagne font-bold mb-1">
-              Attention Spéciale Débloquée
-            </p>
-            <h3 id="wheel-prize-headline" class="font-serif text-2xl sm:text-3xl font-bold text-champagne mb-1.5">
-              <!-- Titre du lot -->
-            </h3>
-            <p id="wheel-prize-subnote" class="text-xs sm:text-sm text-parchment/85 italic">
-              Offert avec délicatesse et respect pour toi, Neiss.
-            </p>
-          </div> 
-
-          <!-- Lettre Finale Gentleman -->
-          <article class="rounded-3xl bg-gradient-to-b from-[#FFFDF9] to-[#F6EFE4] p-6 sm:p-8 border border-champagne/65 shadow-paperCard">
-            <div class="flex items-center justify-between border-b border-champagne/35 pb-3 mb-5">
-              <span class="font-serif italic text-sm text-goldRich">Un mot sincère pour toi</span>
-              <span class="text-xs uppercase tracking-widest text-indigoDeep font-semibold">Avec élégance</span>
-            </div> 
-
-            <div class="font-serif text-inkCharcoal text-lg sm:text-[1.18rem] leading-[1.85] space-y-4">
-              <p class="font-bold text-indigoDeep text-xl">
-                Chère Neiss,
-              </p> 
-
-              <p>
-                Si j’ai pris soin de composer cet univers pour toi, c’est parce que ta présence, ta douceur et ta façon d’être marquent véritablement les instants partagés. J’admire la femme que tu es : ta sensibilité, ta dignité, et cette lumière naturelle qui rend les choses plus belles autour de toi.
-              </p> 
-
-              <p>
-                Tu mérites des attentions vraies, des paroles posées et un espace où tu te sens toujours respectée et valorisée. Quoi que l’avenir réserve, sache que ton sourire et ta personne ont une place particulière dans mes pensées.
-              </p>
-            </div> 
-
-            <div class="mt-6 pt-4 border-t border-champagne/35 flex items-center justify-between">
-              <span class="text-xs text-inkMuted italic">Écrit rien que pour toi</span>
-              <p class="font-serif italic text-indigoDeep font-bold text-lg sm:text-xl">
-                Bien à toi, avec toute mon estime ✨
-              </p>
-            </div>
-          </article> 
-
-          <!-- Coffre aux Souvenirs -->
-          <div class="rounded-3xl bg-ivoryCream/95 p-5 sm:p-6 border border-champagne/60 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div>
-                <p class="text-[11px] uppercase tracking-widest text-goldRich font-bold">
-                  Récapitulatif de ton parcours
-                </p>
-                <h3 class="font-serif text-2xl font-bold text-inkCharcoal">
-                  Coffre aux Souvenirs 🗝️
-                </h3>
-              </div>
-              <span class="text-2xl" aria-hidden="true">🧳</span>
-            </div> 
-
-            <div id="keepsake-chest-items" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Généré dynamiquement -->
-            </div>
-          </div> 
-
-          <!-- Mon Vœu Secret (Scellé uniquement en local dans localStorage) -->
-          <div class="rounded-3xl bg-gradient-to-b from-ivoryCream to-roseBlush/65 p-5 sm:p-6 border border-champagne/65 shadow-sm">
-            <h3 class="font-serif text-2xl font-bold text-inkCharcoal text-center mb-1">
-              Mon Vœu Secret 🕯️
-            </h3>
-            <p class="text-xs sm:text-sm text-inkMuted text-center mb-4">
-              Écris ici une pensée ou un vœu personnel : il est scellé et enregistré uniquement sur ton propre appareil.
-            </p> 
-
-            <textarea
-              id="secret-wish-input"
-              rows="3"
-              placeholder="Écris ton vœu ou ta pensée secrète ici…"
-              class="w-full rounded-2xl bg-white/95 border border-champagne/60 p-4 text-sm sm:text-base text-inkCharcoal placeholder:text-inkMuted/60 focus:outline-none focus:ring-2 focus:ring-indigoDeep/40 resize-none mb-3.5 shadow-inner"
-            ></textarea> 
-
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-              <button
-                id="btn-seal-wish"
-                type="button"
-                class="min-h-[46px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-indigoDeep to-midnight text-parchment font-semibold text-sm hover:opacity-95 transition cursor-pointer shadow"
-              >
-                Sceller mon vœu 🔒
-              </button>
-              <span id="wish-status-badge" class="text-xs font-semibold text-indigoDeep">
-                <!-- État local -->
-              </span>
-            </div> 
-
-            <!-- Aperçu du vœu scellé sur l'appareil -->
-            <div id="sealed-wish-display" class="hidden mt-4 rounded-2xl bg-[#FFFDF9] border border-champagne/70 p-4 reveal-up">
-              <p class="text-[11px] uppercase tracking-widest text-goldRich font-bold mb-1">
-                Vœu scellé sur cet appareil
-              </p>
-              <p id="sealed-wish-text" class="font-serif italic text-inkCharcoal text-lg leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-      </section> 
-
-    </main> 
-
-    <!-- Pied de page discret -->
-    <footer class="text-center pt-6 pb-3">
-      <p id="footer-text" class="text-xs font-serif italic text-parchment/65 transition-colors duration-500">
-        L’Univers de Neiss — Créé avec délicatesse et respect ✨
-      </p>
-    </footer>
-  </div> 
-
-  <script>
-    // =====================================================================
-    // 1. LECTEUR MUSICAL CONTINU ("Earned It" & "Slow Low — Jason Derulo")
-    // =====================================================================
-    // Tu peux placer des fichiers MP3 locaux dans le même dossier et renseigner
-    // audioUrl (ex. "earned-it.mp3" et "slow-low.mp3"). Lorsque audioUrl est vide,
-    // le moteur Web Audio API joue une mélodie douce et chaleureuse en continu.
-    const MUSIC_TRACKS = [
-      {
-        title: "Earned It",
-        artist: "Ambiance Douce",
-        audioUrl: "",
-        tempoMs: 560,
-        notes: [
-          293.66, 349.23, 440.00, 523.25, 440.00, 349.23,
-          233.08, 293.66, 349.23, 440.00, 349.23, 293.66,
-          196.00, 246.94, 293.66, 392.00, 293.66, 246.94,
-          220.00, 277.18, 329.63, 440.00, 329.63, 277.18
-        ]
-      },
-      {
-        title: "Slow Low — Jason Derulo",
-        artist: "Jason Derulo • Ambiance Douce",
-        audioUrl: "",
-        tempoMs: 510,
-        notes: [
-          261.63, 311.13, 392.00, 466.16, 392.00, 311.13,
-          207.65, 261.63, 311.13, 392.00, 311.13, 261.63,
-          174.61, 207.65, 261.63, 349.23, 261.63, 207.65,
-          196.00, 246.94, 293.66, 392.00, 293.66, 246.94
-        ]
-      }
-    ]; 
-
-    let trackIndex = 0;
-    let musicActive = false;
-    let audioCtx = null;
-    let noteIntervalId = null;
-    let noteCursor = 0;
-    let trackRotateTimeoutId = null;
-    let htmlAudio = null; 
-
-    function refreshMusicButton() {
-      const btn = document.getElementById('btn-music-toggle');
-      const icon = document.getElementById('music-icon');
-      const label = document.getElementById('music-label');
-      const current = MUSIC_TRACKS[trackIndex]; 
-
-      btn.setAttribute('aria-pressed', musicActive ? 'true' : 'false');
-      icon.textContent = musicActive ? '🎶' : '🎵';
-      label.textContent = musicActive ? current.title : `${current.title} (Lecture)`;
-    } 
-
-    function playGentleTone(freq) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime; 
-
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const subGain = audioCtx.createGain();
-      const lowpass = audioCtx.createBiquadFilter();
-      const masterGain = audioCtx.createGain(); 
-
-      osc1.type = 'sine';
-      osc1.frequency.setValueAtTime(freq, now); 
-
-      osc2.type = 'triangle';
-      osc2.frequency.setValueAtTime(freq * 0.5, now);
-      subGain.gain.setValueAtTime(0.14, now); 
-
-      lowpass.type = 'lowpass';
-      lowpass.frequency.setValueAtTime(860, now); 
-
-      masterGain.gain.setValueAtTime(0.0001, now);
-      masterGain.gain.linearRampToValueAtTime(0.05, now + 0.05);
-      masterGain.gain.exponentialRampToValueAtTime(0.0008, now + 2.15); 
-
-      osc1.connect(lowpass);
-      osc2.connect(subGain);
-      subGain.connect(lowpass);
-      lowpass.connect(masterGain);
-      masterGain.connect(audioCtx.destination); 
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + 2.2);
-      osc2.stop(now + 2.2);
-    } 
-
-    function clearMusicTimers() {
-      if (noteIntervalId) {
-        clearInterval(noteIntervalId);
-        noteIntervalId = null;
-      }
-      if (trackRotateTimeoutId) {
-        clearTimeout(trackRotateTimeoutId);
-        trackRotateTimeoutId = null;
-      }
-      if (htmlAudio) {
-        htmlAudio.pause();
-      }
-    } 
-
-    function startSynthSequence(track) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!audioCtx) {
-        audioCtx = new AudioCtx();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      } 
-
-      noteCursor = 0;
-      playGentleTone(track.notes[0]);
-      noteCursor++; 
-
-      noteIntervalId = setInterval(() => {
-        if (!musicActive) return;
-        playGentleTone(track.notes[noteCursor % track.notes.length]);
-        noteCursor++;
-      }, track.tempoMs); 
-
-      // Alterner automatiquement entre "Earned It" et "Slow Low — Jason Derulo"
-      trackRotateTimeoutId = setTimeout(() => {
-        if (musicActive) {
-          trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
-          beginContinuousMusic();
-        }
-      }, 48000);
-    } 
-
-    function beginContinuousMusic() {
-      clearMusicTimers();
-      const track = MUSIC_TRACKS[trackIndex];
-      musicActive = true;
-      refreshMusicButton(); 
-
-      if (track.audioUrl && track.audioUrl.trim() !== '') {
-        if (!htmlAudio) {
-          htmlAudio = new Audio();
-        }
-        htmlAudio.src = track.audioUrl;
-        htmlAudio.onended = () => {
-          trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
-          beginContinuousMusic();
-        };
-        htmlAudio.play().catch(() => {
-          startSynthSequence(track);
-        });
-      } else {
-        startSynthSequence(track);
-      }
-    } 
-
-    function toggleMusic() {
-      if (musicActive) {
-        musicActive = false;
-        clearMusicTimers();
-        refreshMusicButton();
-      } else {
-        beginContinuousMusic();
-      }
-    } 
-
-    function cycleMusicTrack() {
-      trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
-      beginContinuousMusic();
-    } 
-
-    function initAutoplayHandler() {
-      refreshMusicButton();
-      try {
-        beginContinuousMusic();
-      } catch (err) {
-        musicActive = false;
-        refreshMusicButton();
-      } 
-
-      const resumeOnInteraction = () => {
-        if (!musicActive || (audioCtx && audioCtx.state === 'suspended')) {
-          beginContinuousMusic();
-        }
-        document.removeEventListener('pointerdown', resumeOnInteraction);
-        document.removeEventListener('keydown', resumeOnInteraction);
-      }; 
-
-      document.addEventListener('pointerdown', resumeOnInteraction, { once: true });
-      document.addEventListener('keydown', resumeOnInteraction, { once: true });
-    } 
-
-    // =====================================================================
-    // 2. DONNÉES DES 4 CHAPITRES
-    // =====================================================================
-    const CONSTELLATION_STARS = [
-      {
-        id: 0,
-        x: 95,
-        y: 218,
-        title: "Étoile I • Ta Présence",
-        thought: "« Dès que tu arrives quelque part, l’atmosphère devient immédiatement plus douce et plus vivante. »"
-      },
-      {
-        id: 1,
-        x: 95,
-        y: 135,
-        title: "Étoile II • Ton Sourire",
-        thought: "« Ton sourire a ce pouvoir rare d’effacer la fatigue d’une journée entière en un seul instant. »"
-      },
-      {
-        id: 2,
-        x: 95,
-        y: 52,
-        title: "Étoile III • Ta Grâce",
-        thought: "« Tu possèdes une élégance naturelle qui ne cherche jamais à briller de force, et pourtant on ne voit que toi. »"
-      },
-      {
-        id: 3,
-        x: 180,
-        y: 135,
-        title: "Étoile IV • Ton Cœur",
-        thought: "« Ta sensibilité et ta bienveillance font de toi une femme d’une richesse intérieure incomparable. »"
-      },
-      {
-        id: 4,
-        x: 265,
-        y: 218,
-        title: "Étoile V • Ta Force Tranquille",
-        thought: "« J’admire la façon dont tu restes digne, authentique et fidèle à toi-même quoi qu’il arrive. »"
-      },
-      {
-        id: 5,
-        x: 265,
-        y: 52,
-        title: "Étoile VI • Ta Lumière",
-        thought: "« Tu es cette étoile rare qui inspire le respect, la tendresse et l’envie de donner le meilleur de soi. »"
-      }
-    ]; 
-
-    const MUSEUM_ROOMS = [
-      {
-        roomLabel: "Salle I",
+<body class="theme-night font-sans antialiased selection:bg-champagne selection:text-midnight">
+
+  <!-- Couches visuelles d'ambiance -->
+  <div id="starfield-layer" aria-hidden="true"></div>
+  <div id="petal-layer" aria-hidden="true"></div>
+
+  <!-- Étoile cachée (Easter Egg) en bas à gauche -->
+  <button
+    id="hidden-easter-star"
+    type="button"
+    aria-label="Petite étoile cachée"
+    title="Une petite étoile discrète..."
+    class="cursor-pointer focus:outline-none"
+  >
+    <span class="text-base sm:text-lg text-champagne drop-shadow-[0_0_8px_rgba(229,193,123,0.95)] animate-pulse">✦</span>
+  </button>
+
+  <!-- Modale de l'Étoile Cachée -->
+  <div
+    id="easter-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="easter-modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-midnight/75 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-md rounded-[2rem] p-7 sm:p-8 bg-gradient-to-b from-midnightCard to-midnight border-2 border-champagne/60 text-parchment text-center shadow-nightGlow reveal-up">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-champagne/15 border border-champagne/50 flex items-center justify-center text-2xl text-champagne shadow-goldSoft">
+        ✦
+      </div>
+      <p class="text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold mb-1.5">
+        Secret Découvert
+      </p>
+      <h3 id="easter-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-parchment mb-3">
+        La Petite Étoile Cachée
+      </h3>
+      <p class="font-serif italic text-lg sm:text-xl text-parchment/90 leading-relaxed mb-6">
+        « Tu as trouvé la petite étoile cachée… Celle qui brille rien que pour toi, même quand personne ne regarde. »
+      </p>
+      <button
+        id="btn-close-easter"
+        type="button"
+        class="min-h-[44px] px-7 py-2.5 rounded-full bg-gradient-to-r from-champagne to-goldRich text-midnight font-bold text-sm shadow-goldSoft hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+      >
+        Garder ce secret ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Modale de confirmation pour Recommencer -->
+  <div
+    id="reset-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-midnight/75 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-sm rounded-[2rem] p-6 sm:p-7 bg-parchment border-2 border-champagne/60 text-inkCharcoal text-center shadow-2xl reveal-up">
+      <h3 id="reset-modal-title" class="font-serif text-2xl font-bold text-indigoDeep mb-2">
+        Recommencer le voyage ?
+      </h3>
+      <p class="text-sm text-inkMuted leading-relaxed mb-6">
+        Ta progression et les étapes débloquées seront réinitialisées pour revivre chaque chapitre depuis le début.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button
+          id="btn-cancel-reset"
+          type="button"
+          class="min-h-[44px] px-5 py-2.5 rounded-full bg-ivoryCream border border-champagne/60 text-inkCharcoal font-semibold text-sm hover:bg-roseBlush transition cursor-pointer"
+        >
+          Continuer ici
+        </button>
+        <button
+          id="btn-confirm-reset"
+          type="button"
+          class="min-h-[44px] px-5 py-2.5 rounded-full bg-indigoDeep text-parchment font-semibold text-sm hover:bg-midnight transition cursor-pointer"
+        >
+          Recommencer ↺
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteneur Principal Responsive -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-3xl mx-auto px-4 py-4 sm:px-6 sm:py-7">
+
+    <!-- EN-TÊTE : Progression (1/4 à 4/4), Lecteur Musical Continu & Recommencer -->
+    <header class="w-full mb-5">
+      <div id="header-shell" class="rounded-3xl p-3.5 sm:p-4 backdrop-blur-md bg-white/10 border border-champagne/35 shadow-lg transition-colors duration-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-champagne/25">
+          <div class="flex items-center gap-2">
+            <span class="text-champagne text-base">✦</span>
+            <span id="brand-title" class="font-serif font-bold text-base sm:text-lg tracking-wide text-parchment">
+              L’Univers de Neiss
+            </span>
+            <span id="stage-badge" class="text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/35">
+              Étape 1/4
+            </span>
+          </div>
+
+          <!-- Barre de contrôle musical discret & bouton Recommencer -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button
+              id="btn-music-toggle"
+              type="button"
+              aria-pressed="false"
+              class="min-h-[44px] px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-champagne/45 bg-champagne/15 text-champagne hover:bg-champagne/25 transition cursor-pointer"
+            >
+              <span id="music-icon">🎵</span>
+              <span id="music-label" class="max-w-[135px] sm:max-w-[190px] truncate">Earned It</span>
+            </button>
+
+            <button
+              id="btn-music-next"
+              type="button"
+              aria-label="Morceau suivant"
+              title="Passer à l'autre morceau"
+              class="min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/40 bg-champagne/10 text-champagne hover:bg-champagne/25 transition cursor-pointer"
+            >
+              ⏭
+            </button>
+
+            <button
+              id="btn-open-reset"
+              type="button"
+              class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border border-champagne/35 bg-white/5 text-parchment/85 hover:bg-white/15 transition cursor-pointer"
+            >
+              Recommencer ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Barre de progression discrète -->
+        <div class="w-full h-1.5 bg-champagne/15 rounded-full overflow-hidden my-3">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-champagne to-goldRich rounded-full transition-all duration-500" style="width: 25%;"></div>
+        </div>
+
+        <!-- Navigation entre les étapes débloquées -->
+        <nav aria-label="Étapes du voyage" class="grid grid-cols-4 gap-1.5 sm:gap-2">
+          <button type="button" data-stage="1" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition cursor-pointer">
+            <span id="key-icon-1">✨</span>
+            <span class="truncate max-w-full">1. Étoile N</span>
+          </button>
+          <button type="button" data-stage="2" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition opacity-45 cursor-not-allowed" disabled>
+            <span id="key-icon-2">🔒</span>
+            <span class="truncate max-w-full">2. Musée</span>
+          </button>
+          <button type="button" data-stage="3" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition opacity-45 cursor-not-allowed" disabled>
+            <span id="key-icon-3">🔒</span>
+            <span class="truncate max-w-full">3. Capsules</span>
+          </button>
+          <button type="button" data-stage="4" class="stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition opacity-45 cursor-not-allowed" disabled>
+            <span id="key-icon-4">🔒</span>
+            <span class="truncate max-w-full">4. Final</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL DES 4 CHAPITRES -->
+    <main class="flex-1 flex items-center justify-center w-full my-auto">
+
+      <!-- ===============================================================
+           CHAPITRE 1 : UNE ÉTOILE À TON NOM (Ciel nocturne & Initiale "N")
+           =============================================================== -->
+      <section id="stage-1" class="w-full rounded-[2rem] p-5 sm:p-9 bg-midnightCard/80 backdrop-blur-xl border border-champagne/35 shadow-nightGlow reveal-up">
+        <div class="text-center max-w-xl mx-auto mb-4">
+          <p class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold mb-1.5">
+            Chapitre I • Ciel Étoilé
+          </p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-2">
+            Une Étoile à Ton Nom, <span class="italic text-champagne">Neiss</span>
+          </h1>
+          <p class="text-sm sm:text-base text-parchment/80 leading-relaxed">
+            Six étoiles scintillent plus fort dans la nuit. Touche chacune d’elles pour révéler une pensée douce à ton sujet et tracer ton initiale <strong class="text-champagne">« N »</strong>.
+          </p>
+        </div>
+
+        <div class="flex justify-center mb-3.5">
+          <span id="stars-progress-pill" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-midnight/85 text-champagne border border-champagne/40">
+            0 / 6 étoiles illuminées
+          </span>
+        </div>
+
+        <!-- SVG Interactif de la Constellation "N" -->
+        <div class="relative w-full max-w-md mx-auto rounded-3xl bg-gradient-to-b from-[#060B1A] to-[#0F1B3B] border border-champagne/35 p-3 sm:p-4 shadow-inner mb-4">
+          <svg id="constellation-svg" viewBox="0 0 360 270" class="w-full h-auto select-none" role="img" aria-label="Constellation formant la lettre N pour Neiss">
+            <defs>
+              <radialGradient id="goldStarHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFDF7" stop-opacity="1" />
+                <stop offset="45%" stop-color="#E5C17B" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#E5C17B" stop-opacity="0" />
+              </radialGradient>
+              <filter id="starBlurGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Étoiles fixes d'arrière-plan -->
+            <g fill="#FBF7F0" opacity="0.35">
+              <circle cx="32" cy="34" r="1.2" />
+              <circle cx="324" cy="46" r="1.5" />
+              <circle cx="180" cy="26" r="1.1" />
+              <circle cx="46" cy="145" r="1.3" />
+              <circle cx="316" cy="172" r="1.2" />
+              <circle cx="178" cy="240" r="1.4" />
+              <circle cx="70" cy="244" r="1.1" />
+              <circle cx="294" cy="238" r="1.3" />
+            </g>
+
+            <!-- Guide pointillé discret de la lettre "N" -->
+            <polyline
+              points="95,218 95,135 95,52 180,135 265,218 265,52"
+              fill="none"
+              stroke="#E5C17B"
+              stroke-opacity="0.16"
+              stroke-width="1.5"
+              stroke-dasharray="4 5"
+            />
+
+            <!-- Lignes dorées reliant les étoiles illuminées -->
+            <g id="constellation-lines" stroke="#E5C17B" stroke-width="2.6" stroke-linecap="round" filter="url(#starBlurGlow)"></g>
+
+            <!-- Étoiles cliquables -->
+            <g id="constellation-stars"></g>
+          </svg>
+        </div>
+
+        <!-- Pensée poétique révélée -->
+        <div id="star-thought-panel" class="min-h-[98px] rounded-2xl bg-midnight/90 border border-champagne/35 p-4 sm:p-5 text-center flex flex-col justify-center items-center mb-5">
+          <p id="star-thought-label" class="text-[11px] uppercase tracking-widest text-champagne/85 font-semibold mb-1">
+            Touche une étoile scintillante ✨
+          </p>
+          <p id="star-thought-text" class="font-serif italic text-parchment text-lg sm:text-xl leading-relaxed">
+            « Chaque étoile garde un éclat de ce que tu inspires autour de toi… »
+          </p>
+        </div>
+
+        <!-- Bouton de déblocage du Chapitre 2 -->
+        <div id="stage1-complete-box" class="hidden text-center reveal-up">
+          <p class="text-xs sm:text-sm text-champagne font-medium mb-3">
+            ✨ Ton initiale « N » brille de mille feux !
+          </p>
+          <button
+            id="btn-go-stage-2"
+            type="button"
+            class="min-h-[48px] w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-champagne to-goldRich text-midnight font-bold text-sm sm:text-base shadow-goldSoft hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+          >
+            Entrer dans ton musée privé 🏛️
+          </button>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAPITRE 2 : LE MUSÉE DE TOI (Cartes à hauteur souple)
+           =============================================================== -->
+      <section id="stage-2" class="hidden w-full rounded-[2rem] p-5 sm:p-9 bg-parchment/95 backdrop-blur-xl border border-champagne/55 shadow-paperCard">
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <p class="text-xs uppercase tracking-[0.22em] text-goldRich font-bold mb-1.5">
+            Chapitre II • Galerie Intimiste
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkCharcoal mb-2">
+            Le Musée de <span class="italic text-indigoDeep">Toi</span>
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+            Quatre salles dédiées à la femme que tu es. Touche chaque tableau pour révéler l’hommage qui s’y cache, sans jamais rien presser ni tronquer.
+          </p>
+          <div class="mt-3">
+            <span id="museum-progress-pill" class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full bg-ivoryCream text-indigoDeep border border-champagne/55">
+              0 / 4 salles explorées
+            </span>
+          </div>
+        </div>
+
+        <!-- Grille des 4 Salles : hauteur naturelle qui s'adapte au texte -->
+        <div id="museum-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch mb-6">
+          <!-- Généré dynamiquement -->
+        </div>
+
+        <!-- Bouton de déblocage du Chapitre 3 -->
+        <div id="stage2-complete-box" class="hidden text-center pt-2 reveal-up">
+          <p class="text-xs sm:text-sm text-indigoDeep font-semibold mb-3">
+            🏛️ Toutes les salles du musée ont été explorées !
+          </p>
+          <button
+            id="btn-go-stage-3"
+            type="button"
+            class="min-h-[48px] w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-indigoDeep to-midnight text-parchment font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer border border-champagne/45"
+          >
+            Tes 7 Capsules de Douceur ✉️
+          </button>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAPITRE 3 : 7 CAPSULES POUR ILLUMINER TA SEMAINE
+           =============================================================== -->
+      <section id="stage-3" class="hidden w-full rounded-[2rem] p-5 sm:p-9 bg-parchment/95 backdrop-blur-xl border border-champagne/55 shadow-paperCard">
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <p class="text-xs uppercase tracking-[0.22em] text-goldRich font-bold mb-1.5">
+            Chapitre III • Courrier Scellé
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkCharcoal mb-2">
+            7 Capsules Pour Illuminer Ta Semaine
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+            Sept enveloppes scellées à la cire dorée, du lundi au dimanche. Ouvre chaque rabat pour découvrir un compliment sincère ou un petit « Bon pour… ».
+          </p>
+          <div class="mt-3">
+            <span id="capsules-progress-pill" class="inline-block text-xs font-semibold px-3.5 py-1 rounded-full bg-ivoryCream text-indigoDeep border border-champagne/55">
+              0 / 7 enveloppes ouvertes
+            </span>
+          </div>
+        </div>
+
+        <!-- Grille des 7 Enveloppes -->
+        <div id="capsules-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <!-- Généré dynamiquement -->
+        </div>
+
+        <!-- Bouton de déblocage du Chapitre 4 -->
+        <div id="stage3-complete-box" class="hidden text-center pt-2 reveal-up">
+          <p class="text-xs sm:text-sm text-indigoDeep font-semibold mb-3">
+            ✉️ Toutes tes capsules de la semaine sont ouvertes !
+          </p>
+          <button
+            id="btn-go-stage-4"
+            type="button"
+            class="min-h-[48px] w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-indigoDeep to-midnight text-parchment font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer border border-champagne/45"
+          >
+            La Roue des Petites Attentions 🎡
+          </button>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAPITRE 4 : ROUE + LETTRE FINALE + COFFRE + VŒU SECRET LOCAL
+           =============================================================== -->
+      <section id="stage-4" class="hidden w-full rounded-[2rem] p-5 sm:p-9 bg-parchment/95 backdrop-blur-xl border border-champagne/60 shadow-paperCard">
+        <div class="text-center max-w-xl mx-auto mb-5">
+          <p class="text-xs uppercase tracking-[0.22em] text-goldRich font-bold mb-1.5">
+            Chapitre IV • La Roue des Petites Attentions
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkCharcoal mb-2">
+            Fais Tourner la Roue, <span class="italic text-indigoDeep">Neiss</span>
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+            Touche le centre de la roue pour révéler une petite attention gentleman qui t’est offerte, puis découvre la lettre, ton Coffre aux Souvenirs et ton Vœu Secret.
+          </p>
+        </div>
+
+        <!-- Roue Interactive à 6 Segments -->
+        <div class="relative w-full max-w-[320px] sm:max-w-[360px] mx-auto my-4 flex items-center justify-center">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md" aria-hidden="true">
+            <svg width="34" height="38" viewBox="0 0 34 38">
+              <path d="M17 36L3 8C3 4.68629 5.68629 2 9 2H25C28.3137 2 31 4.68629 31 8L17 36Z" fill="#091024" stroke="#E5C17B" stroke-width="2.5"/>
+              <circle cx="17" cy="11" r="3.5" fill="#E5C17B"/>
+            </svg>
+          </div>
+
+          <svg id="attention-wheel-svg" viewBox="0 0 400 400" class="w-full h-auto drop-shadow-xl select-none">
+            <circle cx="200" cy="200" r="194" fill="#091024" stroke="#E5C17B" stroke-width="5" />
+            <g id="wheel-rotor"></g>
+            <circle cx="200" cy="200" r="48" fill="#091024" stroke="#E5C17B" stroke-width="4" />
+          </svg>
+
+          <button
+            id="btn-spin-wheel"
+            type="button"
+            class="absolute z-10 w-24 h-24 rounded-full bg-gradient-to-br from-champagne to-goldRich text-midnight font-bold text-xs sm:text-[13px] leading-tight px-2 text-center shadow-goldSoft hover:scale-105 active:scale-95 transition-transform cursor-pointer border-2 border-parchment"
+          >
+            Tourner la roue
+          </button>
+        </div>
+
+        <p id="wheel-status-hint" class="text-center text-xs text-inkMuted italic mt-2 mb-6">
+          Touche le centre de la roue pour révéler ta petite attention ✨
+        </p>
+
+        <!-- Bloc Final : Attention Gagnée + Lettre + Coffre aux Souvenirs + Mon Vœu Secret (100% local) -->
+        <div id="final-keepsake-panel" class="hidden space-y-6 pt-2 reveal-up">
+          <!-- Attention offerte -->
+          <div class="rounded-3xl bg-gradient-to-r from-midnight to-indigoDeep text-parchment p-5 sm:p-6 text-center border border-champagne/60 shadow-lg">
+            <p class="text-[11px] uppercase tracking-widest text-champagne font-bold mb-1">
+              Attention Spéciale Débloquée
+            </p>
+            <h3 id="wheel-prize-headline" class="font-serif text-2xl sm:text-3xl font-bold text-champagne mb-1.5">
+              <!-- Titre du lot -->
+            </h3>
+            <p id="wheel-prize-subnote" class="text-xs sm:text-sm text-parchment/85 italic">
+              Offert avec délicatesse et respect pour toi, Neiss.
+            </p>
+          </div>
+
+          <!-- Lettre Finale Gentleman -->
+          <article class="rounded-3xl bg-gradient-to-b from-[#FFFDF9] to-[#F6EFE4] p-6 sm:p-8 border border-champagne/65 shadow-paperCard">
+            <div class="flex items-center justify-between border-b border-champagne/35 pb-3 mb-5">
+              <span class="font-serif italic text-sm text-goldRich">Un mot sincère pour toi</span>
+              <span class="text-xs uppercase tracking-widest text-indigoDeep font-semibold">Avec élégance</span>
+            </div>
+
+            <div class="font-serif text-inkCharcoal text-lg sm:text-[1.18rem] leading-[1.85] space-y-4">
+              <p class="font-bold text-indigoDeep text-xl">
+                Chère Neiss,
+              </p>
+
+              <p>
+                Si j’ai pris soin de composer cet univers pour toi, c’est parce que ta présence, ta douceur et ta façon d’être marquent véritablement les instants partagés. J’admire la femme que tu es : ta sensibilité, ta dignité, et cette lumière naturelle qui rend les choses plus belles autour de toi.
+              </p>
+
+              <p>
+                Tu mérites des attentions vraies, des paroles posées et un espace où tu te sens toujours respectée et valorisée. Quoi que l’avenir réserve, sache que ton sourire et ta personne ont une place particulière dans mes pensées.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-champagne/35 flex items-center justify-between">
+              <span class="text-xs text-inkMuted italic">Écrit rien que pour toi</span>
+              <p class="font-serif italic text-indigoDeep font-bold text-lg sm:text-xl">
+                Bien à toi, avec toute mon estime ✨
+              </p>
+            </div>
+          </article>
+
+          <!-- Coffre aux Souvenirs -->
+          <div class="rounded-3xl bg-ivoryCream/95 p-5 sm:p-6 border border-champagne/60 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-goldRich font-bold">
+                  Récapitulatif de ton parcours
+                </p>
+                <h3 class="font-serif text-2xl font-bold text-inkCharcoal">
+                  Coffre aux Souvenirs 🗝️
+                </h3>
+              </div>
+              <span class="text-2xl" aria-hidden="true">🧳</span>
+            </div>
+
+            <div id="keepsake-chest-items" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Généré dynamiquement -->
+            </div>
+          </div>
+
+          <!-- Mon Vœu Secret (Scellé uniquement en local dans localStorage) -->
+          <div class="rounded-3xl bg-gradient-to-b from-ivoryCream to-roseBlush/65 p-5 sm:p-6 border border-champagne/65 shadow-sm">
+            <h3 class="font-serif text-2xl font-bold text-inkCharcoal text-center mb-1">
+              Mon Vœu Secret 🕯️
+            </h3>
+            <p class="text-xs sm:text-sm text-inkMuted text-center mb-4">
+              Écris ici une pensée ou un vœu personnel : il est scellé et enregistré uniquement sur ton propre appareil.
+            </p>
+
+            <textarea
+              id="secret-wish-input"
+              rows="3"
+              placeholder="Écris ton vœu ou ta pensée secrète ici…"
+              class="w-full rounded-2xl bg-white/95 border border-champagne/60 p-4 text-sm sm:text-base text-inkCharcoal placeholder:text-inkMuted/60 focus:outline-none focus:ring-2 focus:ring-indigoDeep/40 resize-none mb-3.5 shadow-inner"
+            ></textarea>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <button
+                id="btn-seal-wish"
+                type="button"
+                class="min-h-[46px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-indigoDeep to-midnight text-parchment font-semibold text-sm hover:opacity-95 transition cursor-pointer shadow"
+              >
+                Sceller mon vœu 🔒
+              </button>
+              <span id="wish-status-badge" class="text-xs font-semibold text-indigoDeep">
+                <!-- État local -->
+              </span>
+            </div>
+
+            <!-- Aperçu du vœu scellé sur l'appareil -->
+            <div id="sealed-wish-display" class="hidden mt-4 rounded-2xl bg-[#FFFDF9] border border-champagne/70 p-4 reveal-up">
+              <p class="text-[11px] uppercase tracking-widest text-goldRich font-bold mb-1">
+                Vœu scellé sur cet appareil
+              </p>
+              <p id="sealed-wish-text" class="font-serif italic text-inkCharcoal text-lg leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pied de page discret -->
+    <footer class="text-center pt-6 pb-3">
+      <p id="footer-text" class="text-xs font-serif italic text-parchment/65 transition-colors duration-500">
+        L’Univers de Neiss — Créé avec délicatesse et respect ✨
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // =====================================================================
+    // 1. LECTEUR MUSICAL CONTINU ("Earned It" & "Slow Low — Jason Derulo")
+    // =====================================================================
+    // Tu peux placer des fichiers MP3 locaux dans le même dossier et renseigner
+    // audioUrl (ex. "earned-it.mp3" et "slow-low.mp3"). Lorsque audioUrl est vide,
+    // le moteur Web Audio API joue une mélodie douce et chaleureuse en continu.
+    const MUSIC_TRACKS = [
+      {
+        title: "Earned It",
+        artist: "Ambiance Douce",
+        audioUrl: "",
+        tempoMs: 560,
+        notes: [
+          293.66, 349.23, 440.00, 523.25, 440.00, 349.23,
+          233.08, 293.66, 349.23, 440.00, 349.23, 293.66,
+          196.00, 246.94, 293.66, 392.00, 293.66, 246.94,
+          220.00, 277.18, 329.63, 440.00, 329.63, 277.18
+        ]
+      },
+      {
+        title: "Slow Low — Jason Derulo",
+        artist: "Jason Derulo • Ambiance Douce",
+        audioUrl: "",
+        tempoMs: 510,
+        notes: [
+          261.63, 311.13, 392.00, 466.16, 392.00, 311.13,
+          207.65, 261.63, 311.13, 392.00, 311.13, 261.63,
+          174.61, 207.65, 261.63, 349.23, 261.63, 207.65,
+          196.00, 246.94, 293.66, 392.00, 293.66, 246.94
+        ]
+      }
+    ];
+
+    let trackIndex = 0;
+    let musicActive = false;
+    let audioCtx = null;
+    let noteIntervalId = null;
+    let noteCursor = 0;
+    let trackRotateTimeoutId = null;
+    let htmlAudio = null;
+
+    function refreshMusicButton() {
+      const btn = document.getElementById('btn-music-toggle');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      const current = MUSIC_TRACKS[trackIndex];
+
+      btn.setAttribute('aria-pressed', musicActive ? 'true' : 'false');
+      icon.textContent = musicActive ? '🎶' : '🎵';
+      label.textContent = musicActive ? current.title : `${current.title} (Lecture)`;
+    }
+
+    function playGentleTone(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const subGain = audioCtx.createGain();
+      const lowpass = audioCtx.createBiquadFilter();
+      const masterGain = audioCtx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 0.5, now);
+      subGain.gain.setValueAtTime(0.14, now);
+
+      lowpass.type = 'lowpass';
+      lowpass.frequency.setValueAtTime(860, now);
+
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.linearRampToValueAtTime(0.05, now + 0.05);
+      masterGain.gain.exponentialRampToValueAtTime(0.0008, now + 2.15);
+
+      osc1.connect(lowpass);
+      osc2.connect(subGain);
+      subGain.connect(lowpass);
+      lowpass.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 2.2);
+      osc2.stop(now + 2.2);
+    }
+
+    function clearMusicTimers() {
+      if (noteIntervalId) {
+        clearInterval(noteIntervalId);
+        noteIntervalId = null;
+      }
+      if (trackRotateTimeoutId) {
+        clearTimeout(trackRotateTimeoutId);
+        trackRotateTimeoutId = null;
+      }
+      if (htmlAudio) {
+        htmlAudio.pause();
+      }
+    }
+
+    function startSynthSequence(track) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+
+      noteCursor = 0;
+      playGentleTone(track.notes[0]);
+      noteCursor++;
+
+      noteIntervalId = setInterval(() => {
+        if (!musicActive) return;
+        playGentleTone(track.notes[noteCursor % track.notes.length]);
+        noteCursor++;
+      }, track.tempoMs);
+
+      // Alterner automatiquement entre "Earned It" et "Slow Low — Jason Derulo"
+      trackRotateTimeoutId = setTimeout(() => {
+        if (musicActive) {
+          trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
+          beginContinuousMusic();
+        }
+      }, 48000);
+    }
+
+    function beginContinuousMusic() {
+      clearMusicTimers();
+      const track = MUSIC_TRACKS[trackIndex];
+      musicActive = true;
+      refreshMusicButton();
+
+      if (track.audioUrl && track.audioUrl.trim() !== '') {
+        if (!htmlAudio) {
+          htmlAudio = new Audio();
+        }
+        htmlAudio.src = track.audioUrl;
+        htmlAudio.onended = () => {
+          trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
+          beginContinuousMusic();
+        };
+        htmlAudio.play().catch(() => {
+          startSynthSequence(track);
+        });
+      } else {
+        startSynthSequence(track);
+      }
+    }
+
+    function toggleMusic() {
+      if (musicActive) {
+        musicActive = false;
+        clearMusicTimers();
+        refreshMusicButton();
+      } else {
+        beginContinuousMusic();
+      }
+    }
+
+    function cycleMusicTrack() {
+      trackIndex = (trackIndex + 1) % MUSIC_TRACKS.length;
+      beginContinuousMusic();
+    }
+
+    function initAutoplayHandler() {
+      refreshMusicButton();
+      try {
+        beginContinuousMusic();
+      } catch (err) {
+        musicActive = false;
+        refreshMusicButton();
+      }
+
+      const resumeOnInteraction = () => {
+        if (!musicActive || (audioCtx && audioCtx.state === 'suspended')) {
+          beginContinuousMusic();
+        }
+        document.removeEventListener('pointerdown', resumeOnInteraction);
+        document.removeEventListener('keydown', resumeOnInteraction);
+      };
+
+      document.addEventListener('pointerdown', resumeOnInteraction, { once: true });
+      document.addEventListener('keydown', resumeOnInteraction, { once: true });
+    }
+
+    // =====================================================================
+    // 2. DONNÉES DES 4 CHAPITRES
+    // =====================================================================
+    const CONSTELLATION_STARS = [
+      {
+        id: 0,
+        x: 95,
+        y: 218,
+        title: "Étoile I • Ta Présence",
+        thought: "« Dès que tu arrives quelque part, l’atmosphère devient immédiatement plus douce et plus vivante. »"
+      },
+      {
+        id: 1,
+        x: 95,
+        y: 135,
+        title: "Étoile II • Ton Sourire",
+        thought: "« Ton sourire a ce pouvoir rare d’effacer la fatigue d’une journée entière en un seul instant. »"
+      },
+      {
+        id: 2,
+        x: 95,
+        y: 52,
+        title: "Étoile III • Ta Grâce",
+        thought: "« Tu possèdes une élégance naturelle qui ne cherche jamais à briller de force, et pourtant on ne voit que toi. »"
+      },
+      {
+        id: 3,
+        x: 180,
+        y: 135,
+        title: "Étoile IV • Ton Cœur",
+        thought: "« Ta sensibilité et ta bienveillance font de toi une femme d’une richesse intérieure incomparable. »"
+      },
+      {
+        id: 4,
+        x: 265,
+        y: 218,
+        title: "Étoile V • Ta Force Tranquille",
+        thought: "« J’admire la façon dont tu restes digne, authentique et fidèle à toi-même quoi qu’il arrive. »"
+      },
+      {
+        id: 5,
+        x: 265,
+        y: 52,
+        title: "Étoile VI • Ta Lumière",
+        thought: "« Tu es cette étoile rare qui inspire le respect, la tendresse et l’envie de donner le meilleur de soi. »"
+      }
+    ];
+
+    const MUSEUM_ROOMS = [
+      {
+        roomLabel: "Salle I",
+        icon: "✨",
+        title: "Ton Sourire & Ton Énergie",
+        preview: "Ce qui illumine l’instant",
+        body: "Il y a dans ton sourire une chaleur sincère qui apaise et rassure. Quand tu ris ou que tu t’enthousiasmes, tu dégages une énergie lumineuse qui donne envie de savourer chaque seconde."
+      },
+      {
+        roomLabel: "Salle II",
+        icon: "👑",
+        title: "La Femme Que Tu Es",
+        preview: "Ta force et ta délicatesse",
+        body: "Ce que j’admire le plus chez toi, c’est cet équilibre rare entre ta douceur féminine et ta force de caractère. Tu sais ce que tu vaux, tu ressens les choses avec profondeur et tu inspires un profond respect."
+      },
+      {
+        roomLabel: "Salle III",
+        icon: "🌸",
+        title: "Les Petits Détails",
+        preview: "Ce que je remarque toujours",
+        body: "Je remarque ton regard attentif quand tu écoutes vraiment, ces petits gestes naturels qui trahissent ta sensibilité, et cette façon bien à toi de rendre simples les moments les plus précieux."
+      },
+      {
+        roomLabel: "Salle IV",
+        icon: "🤍",
+        title: "Ce Que J’aime Chez Toi",
+        preview: "Une note intime pour toi",
+        body: "J’aime ta loyauté, la beauté de ton âme et la manière dont tu restes vraie. Être témoin de la femme que tu es est un privilège silencieux que j’apprécie chaque jour davantage."
+      }
+    ];
+
+    const WEEKLY_CAPSULES = [
+      {
+        day: "Lundi",
+        badge: "Élan & Douceur",
+        text: "Pour bien commencer la semaine : rappelle-toi que tu as en toi toute la grâce et l’intelligence pour réussir tout ce que tu entreprends."
+      },
+      {
+        day: "Mardi",
+        badge: "Bon pour…",
+        text: "Bon pour une écoute attentive et sans aucune interruption, dès que tu auras envie de parler ou de te confier."
+      },
+      {
+        day: "Mercredi",
+        badge: "Compliment Sincère",
+        text: "Au milieu de la semaine, une vérité simple : tu es une femme remarquable, et ta présence embellit sincèrement la vie."
+      },
+      {
+        day: "Jeudi",
+        badge: "Bon pour…",
+        text: "Bon pour une douceur sucrée au choix, offerte simplement pour le plaisir de te voir sourire."
+      },
+      {
+        day: "Vendredi",
+        badge: "Pensée Douce",
+        text: "Tu as donné le meilleur de toi toute la semaine. Ce soir, autorise-toi à souffler et à ne penser qu’à ton bien-être."
+      },
+      {
+        day: "Samedi",
+        badge: "Bon pour…",
+        text: "Bon pour un moment calme et apaisant, loin du bruit et du stress, pensé uniquement autour de ce qui te fait plaisir."
+      },
+      {
+        day: "Dimanche",
+        badge: "Capsule d’Or",
+        text: "Un dimanche doux pour te rappeler combien tu es appréciée, respectée et admirée — aujourd’hui et tous les jours suivants."
+      }
+    ];
+
+    const WHEEL_ATTENTIONS = [
+      {
+        short: "Message vocal",
+        title: "Un message vocal rien que pour toi",
+        note: "Un petit message vocal enregistré avec attention et douceur, pensé spécialement pour toi.",
+        icon: "🎙️",
+        fill: "#121D3D",
+        textFill: "#FBF7F0"
+      },
+      {
+        short: "Surprise sucrée",
+        title: "Une surprise sucrée",
+        note: "Une petite douceur à savourer tranquillement, pour ajouter un sourire à ta journée.",
+        icon: "🍫",
+        fill: "#E5C17B",
+        textFill: "#091024"
+      },
+      {
+        short: "Compliment sincère",
+        title: "Un compliment sincère",
+        note: "Un hommage vrai à ta délicatesse, à ta présence et à la femme remarquable que tu es.",
+        icon: "🌹",
+        fill: "#1E2F5C",
+        textFill: "#FBF7F0"
+      },
+      {
+        short: "Moment calme",
+        title: "Un moment calme ensemble",
+        note: "Un instant paisible et sans précipitation pour discuter, respirer et profiter du moment.",
+        icon: "🕯️",
+        fill: "#C49343",
+        textFill: "#091024"
+      },
+      {
+        short: "Ton vœu spécial",
+        title: "Ton vœu spécial",
+        note: "Un petit vœu doux que tu gardes dans ton cœur ou que tu notes dans ton espace secret.",
+        icon: "⭐",
+        fill: "#16264E",
+        textFill: "#FBF7F0"
+      },
+      {
+        short: "Attention surprise",
+        title: "Une attention surprise",
+        note: "Un geste délicat et inattendu, choisi simplement pour te montrer que l’on pense à toi.",
+        icon: "🎁",
+        fill: "#DCB469",
+        textFill: "#091024"
+      }
+    ];
+
+    // =====================================================================
+    // 3. PERSISTANCE AUTOMATIQUE VIA LOCALSTORAGE
+    // =====================================================================
+    const STORAGE_KEY = 'univers_de_neiss_progress_v1';
+
+    function createInitialState() {
+      return {
+        currentStage: 1,
+        maxStage: 1,
+        litStars: [],
+        lastLitStar: null,
+        exploredRooms: [],
+        openedCapsules: [],
+        wonAttentionIdx: null,
+        sealedWish: ''
+      };
+    }
+
+    let state = readSavedState();
+
+    function readSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        return { ...createInitialState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =====================================================================
+    // 4. ÉTOILES D'AMBIANCE, PÉTALES FLOTTANTS & ÉTINCELLES
+    // =====================================================================
+    function buildAmbientParticles() {
+      const starContainer = document.getElementById('starfield-layer');
+      for (let i = 0; i < 38; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'ambient-star';
+        const size = (1 + Math.random() * 2.2).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}vw`;
+        dot.style.top = `${Math.random() * 100}vh`;
+        dot.style.animationDuration = `${2.5 + Math.random() * 4}s`;
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        starContainer.appendChild(dot);
+      }
+
+      const petalContainer = document.getElementById('petal-layer');
+      const petalGlyphs = ['🌸', '✨', '🌷'];
+      for (let i = 0; i < 12; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'floating-petal select-none';
+        petal.textContent = petalGlyphs[i % petalGlyphs.length];
+        petal.style.left = `${Math.random() * 98}vw`;
+        petal.style.fontSize = `${12 + Math.random() * 10}px`;
+        petal.style.animationDuration = `${12 + Math.random() * 12}s`;
+        petal.style.animationDelay = `${Math.random() * 9}s`;
+        petalContainer.appendChild(petal);
+      }
+    }
+
+    function spawnCelebrationSparkles(amount = 20) {
+      const glyphs = ['✨', '⭐', '🌸', '✦'];
+      for (let i = 0; i < amount; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'sparkle-drop select-none';
+        spark.textContent = glyphs[i % glyphs.length];
+        spark.style.left = `${Math.random() * 96}vw`;
+        spark.style.fontSize = `${14 + Math.random() * 12}px`;
+        spark.style.animationDuration = `${3 + Math.random() * 2.4}s`;
+        spark.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 5800);
+      }
+    }
+
+    // =====================================================================
+    // 5. EN-TÊTE, PROGRESSION & CHANGEMENT D'ÉTAPE
+    // =====================================================================
+    function syncHeaderAndTheme() {
+      const stage = state.currentStage;
+      const isNight = stage === 1;
+
+      const body = document.body;
+      const shell = document.getElementById('header-shell');
+      const brand = document.getElementById('brand-title');
+      const badge = document.getElementById('stage-badge');
+      const musicBtn = document.getElementById('btn-music-toggle');
+      const nextBtn = document.getElementById('btn-music-next');
+      const resetBtn = document.getElementById('btn-open-reset');
+      const footer = document.getElementById('footer-text');
+      const bar = document.getElementById('global-progress-bar');
+
+      if (isNight) {
+        body.classList.remove('theme-parchment');
+        body.classList.add('theme-night');
+        shell.className = 'rounded-3xl p-3.5 sm:p-4 backdrop-blur-md bg-white/10 border border-champagne/35 shadow-lg transition-colors duration-500';
+        brand.className = 'font-serif font-bold text-base sm:text-lg tracking-wide text-parchment';
+        badge.className = 'text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/35';
+        musicBtn.className = 'min-h-[44px] px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-champagne/45 bg-champagne/15 text-champagne hover:bg-champagne/25 transition cursor-pointer';
+        nextBtn.className = 'min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/40 bg-champagne/10 text-champagne hover:bg-champagne/25 transition cursor-pointer';
+        resetBtn.className = 'min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border border-champagne/35 bg-white/5 text-parchment/85 hover:bg-white/15 transition cursor-pointer';
+        footer.className = 'text-xs font-serif italic text-parchment/65 transition-colors duration-500';
+      } else {
+        body.classList.remove('theme-night');
+        body.classList.add('theme-parchment');
+        shell.className = 'rounded-3xl p-3.5 sm:p-4 backdrop-blur-md bg-white/90 border border-champagne/50 shadow-paperCard transition-colors duration-500';
+        brand.className = 'font-serif font-bold text-base sm:text-lg tracking-wide text-inkCharcoal';
+        badge.className = 'text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigoDeep text-champagne border border-champagne/40';
+        musicBtn.className = 'min-h-[44px] px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-champagne/60 bg-ivoryCream text-indigoDeep hover:bg-roseBlush transition cursor-pointer';
+        nextBtn.className = 'min-h-[44px] min-w-[44px] px-2.5 py-2 rounded-full text-xs font-semibold border border-champagne/60 bg-ivoryCream text-indigoDeep hover:bg-roseBlush transition cursor-pointer';
+        resetBtn.className = 'min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border border-champagne/55 bg-parchment text-inkMuted hover:bg-ivoryCream transition cursor-pointer';
+        footer.className = 'text-xs font-serif italic text-inkMuted transition-colors duration-500';
+      }
+
+      badge.textContent = `Étape ${stage}/4`;
+      bar.style.width = `${stage * 25}%`;
+
+      document.getElementById('key-icon-1').textContent = state.litStars.length === CONSTELLATION_STARS.length ? '🗝️' : '✨';
+      document.getElementById('key-icon-2').textContent = state.exploredRooms.length === MUSEUM_ROOMS.length ? '🗝️' : (state.maxStage >= 2 ? '🏛️' : '🔒');
+      document.getElementById('key-icon-3').textContent = state.openedCapsules.length === WEEKLY_CAPSULES.length ? '🗝️' : (state.maxStage >= 3 ? '✉️' : '🔒');
+      document.getElementById('key-icon-4').textContent = state.wonAttentionIdx !== null ? '🗝️' : (state.maxStage >= 4 ? '🎡' : '🔒');
+
+      document.querySelectorAll('.stage-nav-btn').forEach(btn => {
+        const target = Number(btn.getAttribute('data-stage'));
+        const unlocked = target <= state.maxStage;
+        const active = target === state.currentStage;
+        btn.disabled = !unlocked;
+
+        if (!unlocked) {
+          btn.className = 'stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition opacity-40 cursor-not-allowed';
+        } else if (active) {
+          btn.className = isNight
+            ? 'stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-champagne text-midnight shadow cursor-pointer'
+            : 'stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-indigoDeep text-parchment shadow cursor-pointer';
+        } else {
+          btn.className = isNight
+            ? 'stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-white/10 text-parchment hover:bg-white/20 cursor-pointer'
+            : 'stage-nav-btn min-h-[44px] px-2 py-1.5 rounded-2xl text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-ivoryCream text-inkCharcoal hover:bg-roseBlush border border-champagne/45 cursor-pointer';
+        }
+      });
+    }
+
+    function goToStage(stageNum) {
+      if (stageNum > state.maxStage) return;
+      state.currentStage = stageNum;
+      persistState();
+
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`stage-${i}`);
+        if (i === stageNum) {
+          el.classList.remove('hidden', 'reveal-up');
+          void el.offsetWidth;
+          el.classList.add('reveal-up');
+        } else {
+          el.classList.add('hidden');
+        }
+      }
+
+      if (stageNum === 4 && state.wonAttentionIdx !== null) {
+        renderKeepsakeChest();
+      }
+
+      syncHeaderAndTheme();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // 6. CHAPITRE 1 : CONSTELLATION "N"
+    // =====================================================================
+    function renderConstellation() {
+      const starsGroup = document.getElementById('constellation-stars');
+      const linesGroup = document.getElementById('constellation-lines');
+      starsGroup.innerHTML = '';
+      linesGroup.innerHTML = '';
+
+      const litSet = new Set(state.litStars);
+
+      for (let i = 0; i < CONSTELLATION_STARS.length - 1; i++) {
+        if (litSet.has(i) && litSet.has(i + 1)) {
+          const a = CONSTELLATION_STARS[i];
+          const b = CONSTELLATION_STARS[i + 1];
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', a.x);
+          line.setAttribute('y1', a.y);
+          line.setAttribute('x2', b.x);
+          line.setAttribute('y2', b.y);
+          linesGroup.appendChild(line);
+        }
+      }
+
+      CONSTELLATION_STARS.forEach(star => {
+        const isLit = litSet.has(star.id);
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'constellation-node');
+        g.setAttribute('role', 'button');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('aria-label', star.title);
+
+        if (!isLit) {
+          const haloRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          haloRing.setAttribute('cx', star.x);
+          haloRing.setAttribute('cy', star.y);
+          haloRing.setAttribute('r', '15');
+          haloRing.setAttribute('fill', 'none');
+          haloRing.setAttribute('stroke', '#E5C17B');
+          haloRing.setAttribute('stroke-width', '1.4');
+          haloRing.setAttribute('class', 'pulse-halo');
+          g.appendChild(haloRing);
+        } else {
+          const glowCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          glowCircle.setAttribute('cx', star.x);
+          glowCircle.setAttribute('cy', star.y);
+          glowCircle.setAttribute('r', '22');
+          glowCircle.setAttribute('fill', 'url(#goldStarHalo)');
+          g.appendChild(glowCircle);
+        }
+
+        const hitArea = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        hitArea.setAttribute('cx', star.x);
+        hitArea.setAttribute('cy', star.y);
+        hitArea.setAttribute('r', '25');
+        hitArea.setAttribute('fill', 'transparent');
+        g.appendChild(hitArea);
+
+        const outerR = isLit ? 12 : 9;
+        const innerR = isLit ? 4.2 : 3;
+        const pts = [];
+        for (let i = 0; i < 8; i++) {
+          const angle = (i * Math.PI) / 4;
+          const rad = i % 2 === 0 ? outerR : innerR;
+          pts.push(`${(star.x + rad * Math.cos(angle)).toFixed(1)},${(star.y + rad * Math.sin(angle)).toFixed(1)}`);
+        }
+
+        const shape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        shape.setAttribute('points', pts.join(' '));
+        shape.setAttribute('fill', isLit ? '#FFFDF7' : '#E5C17B');
+        shape.setAttribute('stroke', '#E5C17B');
+        shape.setAttribute('stroke-width', isLit ? '1.5' : '0.8');
+        if (isLit) shape.setAttribute('filter', 'url(#starBlurGlow)');
+        g.appendChild(shape);
+
+        const onSelectStar = () => {
+          if (!litSet.has(star.id)) {
+            state.litStars.push(star.id);
+          }
+          state.lastLitStar = star.id;
+
+          if (state.litStars.length === CONSTELLATION_STARS.length) {
+            state.maxStage = Math.max(state.maxStage, 2);
+            spawnCelebrationSparkles(18);
+          }
+
+          persistState();
+          renderConstellation();
+          syncHeaderAndTheme();
+
+          const thoughtBox = document.getElementById('star-thought-panel');
+          thoughtBox.classList.remove('reveal-up');
+          void thoughtBox.offsetWidth;
+          thoughtBox.classList.add('reveal-up');
+        };
+
+        g.addEventListener('click', onSelectStar);
+        g.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectStar();
+          }
+        });
+
+        starsGroup.appendChild(g);
+      });
+
+      document.getElementById('stars-progress-pill').textContent = `${state.litStars.length} / 6 étoiles illuminées`;
+
+      if (state.lastLitStar !== null && CONSTELLATION_STARS[state.lastLitStar]) {
+        const chosen = CONSTELLATION_STARS[state.lastLitStar];
+        document.getElementById('star-thought-label').textContent = chosen.title;
+        document.getElementById('star-thought-text').textContent = chosen.thought;
+      } else {
+        document.getElementById('star-thought-label').textContent = 'Touche une étoile scintillante ✨';
+        document.getElementById('star-thought-text').textContent = '« Chaque étoile garde un éclat de ce que tu inspires autour de toi… »';
+      }
+
+      const nextBox = document.getElementById('stage1-complete-box');
+      if (state.litStars.length === CONSTELLATION_STARS.length) {
+        nextBox.classList.remove('hidden');
+      } else {
+        nextBox.classList.add('hidden');
+      }
+    }
+
+    // =====================================================================
+    // 7. CHAPITRE 2 : LE MUSÉE DE TOI (Cartes fluides sans débordement)
+    // =====================================================================
+    function renderMuseum() {
+      const container = document.getElementById('museum-cards-grid');
+      container.innerHTML = '';
+      const visited = new Set(state.exploredRooms);
+
+      MUSEUM_ROOMS.forEach((room, idx) => {
+        const isExplored = visited.has(idx);
+        const card = document.createElement('div');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `${room.roomLabel} : ${room.title}`);
+
+        if (!isExplored) {
+          card.className = 'museum-card h-full rounded-3xl p-5 sm:p-6 bg-ivoryCream border border-champagne/55 shadow-sm flex flex-col justify-between cursor-pointer';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-goldRich bg-parchment px-3 py-1 rounded-full border border-champagne/45">
+                  ${room.roomLabel}
+                </span>
+                <span class="text-2xl">${room.icon}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-inkCharcoal mb-1.5">${room.title}</h3>
+              <p class="text-xs sm:text-sm text-inkMuted italic">${room.preview}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-champagne/35 flex items-center justify-between text-xs font-semibold text-indigoDeep">
+              <span>Toucher pour révéler l’hommage</span>
+              <span>✨</span>
+            </div>
+          `;
+        } else {
+          card.className = 'museum-card h-full rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-[#FFFDF9] to-ivoryCream border-2 border-champagne shadow-md flex flex-col justify-between reveal-up';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-parchment bg-indigoDeep px-3 py-0.5 rounded-full">
+                  ${room.roomLabel} • Découverte ✦
+                </span>
+                <span class="text-xl">${room.icon}</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-indigoDeep mb-2">${room.title}</h3>
+              <p class="text-sm sm:text-[15px] text-inkCharcoal leading-relaxed">
+                « ${room.body} »
+              </p>
+            </div>
+          `;
+        }
+
+        const onExploreRoom = () => {
+          if (!visited.has(idx)) {
+            state.exploredRooms.push(idx);
+            if (state.exploredRooms.length === MUSEUM_ROOMS.length) {
+              state.maxStage = Math.max(state.maxStage, 3);
+              spawnCelebrationSparkles(16);
+            }
+            persistState();
+            renderMuseum();
+            syncHeaderAndTheme();
+          }
+        };
+
+        card.addEventListener('click', onExploreRoom);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onExploreRoom();
+          }
+        });
+
+        container.appendChild(card);
+      });
+
+      document.getElementById('museum-progress-pill').textContent = `${state.exploredRooms.length} / 4 salles explorées`;
+
+      const nextBox = document.getElementById('stage2-complete-box');
+      if (state.exploredRooms.length === MUSEUM_ROOMS.length) {
+        nextBox.classList.remove('hidden');
+      } else {
+        nextBox.classList.add('hidden');
+      }
+    }
+
+    // =====================================================================
+    // 8. CHAPITRE 3 : 7 CAPSULES POUR ILLUMINER TA SEMAINE
+    // =====================================================================
+    function renderCapsules() {
+      const container = document.getElementById('capsules-cards-grid');
+      container.innerHTML = '';
+      const opened = new Set(state.openedCapsules);
+
+      WEEKLY_CAPSULES.forEach((cap, idx) => {
+        const isOpen = opened.has(idx);
+        const isSunday = idx === 6;
+
+        const card = document.createElement('div');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `Capsule du ${cap.day}`);
+        card.className = `${isSunday ? 'sm:col-span-2' : ''} envelope-shell ${isOpen ? 'is-open' : ''} rounded-3xl overflow-hidden border ${isOpen ? 'border-2 border-champagne bg-[#FFFDF9] shadow-md' : 'border-champagne/55 bg-ivoryCream shadow-sm'} cursor-pointer`;
+
+        card.innerHTML = `
+          <div class="envelope-flap relative h-10 bg-gradient-to-b from-roseBlush to-ivoryCream border-b border-champagne/40 flex items-center justify-between px-4">
+            <span class="text-[11px] uppercase tracking-widest font-bold text-goldRich">
+              ${cap.day} • ${cap.badge}
+            </span>
+            <span class="text-xs font-semibold text-indigoDeep">
+              ${isOpen ? 'Ouverte ✦' : 'Scellée'}
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            ${
+              !isOpen
+                ? `
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-inkCharcoal">${cap.day}</h3>
+                  <p class="text-xs text-inkMuted mt-0.5">Touche le sceau doré pour ouvrir l’enveloppe</p>
+                </div>
+                <div class="wax-seal w-12 h-12 rounded-full flex items-center justify-center text-midnight font-serif font-bold text-base flex-shrink-0">
+                  N
+                </div>
+              </div>
+            `
+                : `
+              <div class="reveal-up">
+                <p class="font-serif italic text-inkCharcoal text-base sm:text-lg leading-relaxed">
+                  « ${cap.text} »
+                </p>
+              </div>
+            `
+            }
+          </div>
+        `;
+
+        const onOpenCapsule = () => {
+          if (!opened.has(idx)) {
+            state.openedCapsules.push(idx);
+            if (state.openedCapsules.length === WEEKLY_CAPSULES.length) {
+              state.maxStage = Math.max(state.maxStage, 4);
+              spawnCelebrationSparkles(20);
+            }
+            persistState();
+            renderCapsules();
+            syncHeaderAndTheme();
+          }
+        };
+
+        card.addEventListener('click', onOpenCapsule);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpenCapsule();
+          }
+        });
+
+        container.appendChild(card);
+      });
+
+      document.getElementById('capsules-progress-pill').textContent = `${state.openedCapsules.length} / 7 enveloppes ouvertes`;
+
+      const nextBox = document.getElementById('stage3-complete-box');
+      if (state.openedCapsules.length === WEEKLY_CAPSULES.length) {
+        nextBox.classList.remove('hidden');
+      } else {
+        nextBox.classList.add('hidden');
+      }
+    }
+
+    // =====================================================================
+    // 9. CHAPITRE 4 : ROUE, COFFRE AUX SOUVENIRS & MON VŒU SECRET (LOCAL)
+    // =====================================================================
+    let currentWheelDeg = 0;
+    let isSpinningWheel = false;
+
+    function buildWheelGeometry() {
+      const rotor = document.getElementById('wheel-rotor');
+      rotor.innerHTML = '';
+
+      const cx = 200;
+      const cy = 200;
+      const r = 188;
+      const total = WHEEL_ATTENTIONS.length;
+      const stepDeg = 360 / total;
+
+      WHEEL_ATTENTIONS.forEach((item, idx) => {
+        const startA = idx * stepDeg - 90;
+        const endA = startA + stepDeg;
+        const startRad = (startA * Math.PI) / 180;
+        const endRad = (endA * Math.PI) / 180;
+
+        const x1 = cx + r * Math.cos(startRad);
+        const y1 = cy + r * Math.sin(startRad);
+        const x2 = cx + r * Math.cos(endRad);
+        const y2 = cy + r * Math.sin(endRad);
+
+        const pathData = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+
+        const sector = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        sector.setAttribute('d', pathData);
+        sector.setAttribute('fill', item.fill);
+        sector.setAttribute('stroke', '#E5C17B');
+        sector.setAttribute('stroke-width', '2');
+        rotor.appendChild(sector);
+
+        const midA = startA + stepDeg / 2;
+        const labelGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        labelGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${midA})`);
+
+        const iconText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        iconText.setAttribute('x', '154');
+        iconText.setAttribute('y', '5');
+        iconText.setAttribute('text-anchor', 'middle');
+        iconText.setAttribute('font-size', '17');
+        iconText.textContent = item.icon;
+        labelGroup.appendChild(iconText);
+
+        const titleText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        titleText.setAttribute('x', '98');
+        titleText.setAttribute('y', '4');
+        titleText.setAttribute('text-anchor', 'middle');
+        titleText.setAttribute('fill', item.textFill);
+        titleText.setAttribute('font-size', '10.2');
+        titleText.setAttribute('font-weight', '700');
+        titleText.setAttribute('font-family', '"Plus Jakarta Sans", sans-serif');
+        titleText.textContent = item.short;
+        labelGroup.appendChild(titleText);
+
+        rotor.appendChild(labelGroup);
+      });
+    }
+
+    function renderKeepsakeChest() {
+      const chest = document.getElementById('keepsake-chest-items');
+      chest.innerHTML = '';
+
+      const won = state.wonAttentionIdx !== null ? WHEEL_ATTENTIONS[state.wonAttentionIdx] : null;
+
+      const milestones = [
+        {
+          icon: '✦',
+          label: 'Chapitre I • Constellation « N »',
+          detail: `${state.litStars.length} / 6 étoiles illuminées`
+        },
+        {
+          icon: '🏛️',
+          label: 'Chapitre II • Le Musée de Toi',
+          detail: `${state.exploredRooms.length} / 4 salles explorées`
+        },
+        {
+          icon: '✉️',
+          label: 'Chapitre III • 7 Capsules',
+          detail: `${state.openedCapsules.length} / 7 enveloppes ouvertes`
+        },
+        {
+          icon: won ? won.icon : '🎁',
+          label: 'Chapitre IV • Petite Attention',
+          detail: won ? won.title : 'À découvrir sur la roue'
+        }
+      ];
+
+      milestones.forEach(m => {
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#FFFDF9] border border-champagne/50 p-3.5 flex items-start gap-3';
+        box.innerHTML = `
+          <span class="w-9 h-9 rounded-full bg-ivoryCream border border-champagne/50 flex items-center justify-center text-base flex-shrink-0">${m.icon}</span>
+          <div>
+            <p class="text-xs font-bold text-indigoDeep">${m.label}</p>
+            <p class="text-xs sm:text-sm text-inkCharcoal mt-0.5">${m.detail}</p>
+          </div>
+        `;
+        chest.appendChild(box);
+      });
+    }
+
+    function revealFinalPanel(idx) {
+      const won = WHEEL_ATTENTIONS[idx];
+      document.getElementById('wheel-prize-headline').textContent = `${won.icon} ${won.title}`;
+      document.getElementById('wheel-prize-subnote').textContent = won.note;
+      document.getElementById('final-keepsake-panel').classList.remove('hidden');
+      renderKeepsakeChest();
+      renderSealedWishUI();
+    }
+
+    function spinAttentionWheel() {
+      if (isSpinningWheel) return;
+      isSpinningWheel = true;
+
+      const spinBtn = document.getElementById('btn-spin-wheel');
+      const hint = document.getElementById('wheel-status-hint');
+      spinBtn.disabled = true;
+      spinBtn.classList.add('opacity-80');
+      hint.textContent = 'La roue tourne doucement… ✨';
+
+      const total = WHEEL_ATTENTIONS.length;
+      const stepDeg = 360 / total;
+      const selectedIdx = Math.floor(Math.random() * total);
+
+      const targetAngle = (360 - (selectedIdx * stepDeg + stepDeg / 2) + 360) % 360;
+      const currentAngle = ((currentWheelDeg % 360) + 360) % 360;
+      const deltaAngle = (targetAngle - currentAngle + 360) % 360;
+
+      currentWheelDeg += 5 * 360 + deltaAngle;
+      document.getElementById('wheel-rotor').style.transform = `rotate(${currentWheelDeg}deg)`;
+
+      setTimeout(() => {
+        isSpinningWheel = false;
+        spinBtn.disabled = false;
+        spinBtn.classList.remove('opacity-80');
+
+        state.wonAttentionIdx = selectedIdx;
+        persistState();
+        syncHeaderAndTheme();
+
+        hint.textContent = 'Ta petite attention est révélée !';
+        revealFinalPanel(selectedIdx);
+        spawnCelebrationSparkles(24);
+      }, 4700);
+    }
+
+    function renderSealedWishUI() {
+      const input = document.getElementById('secret-wish-input');
+      const badge = document.getElementById('wish-status-badge');
+      const displayBox = document.getElementById('sealed-wish-display');
+      const displayText = document.getElementById('sealed-wish-text');
+
+      if (state.sealedWish && state.sealedWish.trim() !== '') {
+        input.value = state.sealedWish;
+        displayText.textContent = `« ${state.sealedWish} »`;
+        displayBox.classList.remove('hidden');
+        badge.textContent = '✓ Scellé uniquement sur ton appareil';
+      } else {
+        displayBox.classList.add('hidden');
+        badge.textContent = 'Enregistré en local uniquement';
+      }
+    }
+
+    function sealSecretWish() {
+      const input = document.getElementById('secret-wish-input');
+      const badge = document.getElementById('wish-status-badge');
+      const val = input.value.trim();
+
+      if (!val) {
+        badge.textContent = 'Écris un petit mot avant de le sceller ✨';
+        input.focus();
+        return;
+      }
+
+      state.sealedWish = val;
+      persistState();
+      renderSealedWishUI();
+      spawnCelebrationSparkles(12);
+    }
+
+    // =====================================================================
+    // 10. ÉCOUTEURS D'ÉVÉNEMENTS & DÉMARRAGE
+    // =====================================================================
+    document.getElementById('btn-music-toggle').addEventListener('click', toggleMusic);
+    document.getElementById('btn-music-next').addEventListener('click', cycleMusicTrack);
+
+    document.querySelectorAll('.stage-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = Number(btn.getAttribute('data-stage'));
+        goToStage(s);
+      });
+    });
+
+    document.getElementById('btn-go-stage-2').addEventListener('click', () => goToStage(2));
+    document.getElementById('btn-go-stage-3').addEventListener('click', () => goToStage(3));
+    document.getElementById('btn-go-stage-4').addEventListener('click', () => goToStage(4));
+
+    document.getElementById('btn-spin-wheel').addEventListener('click', spinAttentionWheel);
+    document.getElementById('btn-seal-wish').addEventListener('click', sealSecretWish);
+
+    // Étoile cachée
+    document.getElementById('hidden-easter-star').addEventListener('click', () => {
+      document.getElementById('easter-modal').classList.remove('hidden');
+      spawnCelebrationSparkles(14);
+    });
+
+    document.getElementById('btn-close-easter').addEventListener('click', () => {
+      document.getElementById('easter-modal').classList.add('hidden');
+    });
+
+    // Modale Recommencer
+    document.getElementById('btn-open-reset').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      const savedWish = state.sealedWish;
+      state = createInitialState();
+      state.sealedWish = savedWish;
+      persistState();
+
+      document.getElementById('reset-modal').classList.add('hidden');
+      document.getElementById('final-keepsake-panel').classList.add('hidden');
+      document.getElementById('wheel-status-hint').textContent = 'Touche le centre de la roue pour révéler ta petite attention ✨';
+      currentWheelDeg = 0;
+      document.getElementById('wheel-rotor').style.transform = 'rotate(0deg)';
+
+      renderConstellation();
+      renderMuseum();
+      renderCapsules();
+      goToStage(1);
+    });
+
+    // Initialisation complète
+    buildAmbientParticles();
+    renderConstellation();
+    renderMuseum();
+    renderCapsules();
+    buildWheelGeometry();
+
+    if (state.wonAttentionIdx !== null) {
+      const stepDeg = 360 / WHEEL_ATTENTIONS.length;
+      currentWheelDeg = (360 - (state.wonAttentionIdx * stepDeg + stepDeg / 2) + 360) % 360;
+      document.getElementById('wheel-rotor').style.transform = `rotate(${currentWheelDeg}deg)`;
+      document.getElementById('wheel-status-hint').textContent = 'Ta petite attention est révélée !';
+      revealFinalPanel(state.wonAttentionIdx);
+    }
+
+    goToStage(state.currentStage || 1);
+    initAutoplayHandler();
+  </script>
+</body>
+              </html>
